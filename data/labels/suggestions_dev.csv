@@ -1,0 +1,110 @@
+jd_id,resume_id,suggested,reason
+JD02,14593060,2,network engineer; Windows/Linux servers; domain controllers
+JD02,17570634,1,project manager running a small IT-support business; admin is secondary
+JD02,17641670,1,IT specialist with networking aims; little concrete admin evidence
+JD02,18301617,1,IT manager with server/network/AD/Linux skills; manager-level (seniority cap)
+JD02,21780877,2,IT specialist with network-level privileged administration
+JD02,23864648,1,VP of IT infrastructure; relevant domain but executive level
+JD02,24913648,2,network administrator; LAN/WAN; VPN; backups
+JD02,25959103,1,desktop support lead; related IT but not systems/network admin
+JD02,26291616,2,network admin; Active Directory; AWS; Linux
+JD02,27295996,1,IT director; strategic rather than hands-on admin
+JD02,27902692,2,network administrator; servers; DNS/DHCP; firewalls
+JD02,28635795,0,law/interpretation background
+JD02,29075857,0,QA and instruction; no admin experience
+JD02,32794700,0,warehouse stocker
+JD02,36019469,0,education outreach
+JD02,44115326,2,Linux/AIX/Windows administration with networking
+JD02,53640713,0,accountant
+JD02,59346975,0,public relations executive
+JD02,63989974,1,IT project manager with some past systems administration
+JD04,12786012,2,HR coordinator; recruiting; records; employee relations
+JD04,15576950,2,HR specialist; hiring process; records
+JD04,23011221,1,HR manager; relevant but manager level (seniority cap)
+JD04,24020470,0,IT field technician
+JD04,24508725,2,HR field associate; recruiting and screening
+JD04,28377361,0,retail sales associate
+JD04,31556198,0,membership coordinator; customer service
+JD04,32947778,1,HR manager; relevant but manager level
+JD04,38059130,1,senior HR leader; manager level
+JD04,38698573,2,HR professional; interviewing; onboarding; records
+JD04,43720116,0,civil engineer
+JD04,44476983,1,HR business partner; more senior advisory role
+JD04,57667857,2,HR consultant; recruiting; compliance; onboarding
+JD04,80053367,0,administrative/nursing background
+JD04,93112113,1,HR manager; employee relations; manager level
+JD04,97169343,1,staffing manager focused on recruiting; partial coverage of HR specialist duties
+JD06,12059610,0,retail supervisor and cleaning crew
+JD06,14491649,2,staff accountant; 10 years; QuickBooks; SAP; Excel
+JD06,15821633,2,accounting and auditing professional; GAAP; AP/AR
+JD06,15891494,1,finance officer with some accounting; limited detail
+JD06,15906625,2,accountant; 15 years; GL; reconciliations; statements
+JD06,17983430,0,customer service/cash administration
+JD06,19149865,0,banking customer service supervisor
+JD06,20624984,2,financial accountant; GL on SAP; reconciliations
+JD06,21338490,2,18 years accounting; audit; reconciliations; QuickBooks
+JD06,21853199,2,staff accountant; BBA Accounting; audit and tax
+JD06,23513618,2,accounting professional; GAAP/SOX; reporting
+JD06,25067742,2,accountant; GL; AP/AR; QuickBooks
+JD06,25497147,2,staff accountant; GL; reconciliations; QuickBooks
+JD06,25839123,0,entry-level sales associate
+JD06,27409087,1,head of accounts and finance; senior (seniority cap)
+JD06,28969385,2,15+ years financial accounting and audit
+JD06,32385553,0,business development/sales manager
+JD06,34970271,0,community member advocate
+JD06,36425270,2,accountant II; reconciliations; bookkeeping
+JD06,37997506,2,accountant; GAAP/IFRS; QuickBooks; reconciliations
+JD06,38047274,0,planner/scheduler moving to health care
+JD06,39674178,2,staff accountant; long government accounting career
+JD06,49204385,1,recent graduate with limited accounting experience
+JD11,10138632,2,sales manager; leads team; negotiation
+JD11,12820557,1,sales associate who supervises floor staff; junior level
+JD11,14455622,2,six years as regional sales manager before coordinator role
+JD11,15592167,0,financial accountant
+JD11,17694454,0,shift supervisor; no sales management
+JD11,18171955,2,sales manager of 12-person team; exceeded goals
+JD11,23760084,2,general sales manager; 17 years
+JD11,23782450,2,hospitality sales manager; client relationships; team management
+JD11,26127853,0,fast food restaurant manager
+JD11,29399491,1,retail sales associate; sales but not management
+JD11,32385553,2,business development/retail sales manager; pricing; sales projections
+JD11,37540732,2,20 years sales/marketing management
+JD11,81373857,0,student seeking part-time work
+JD11,89413122,0,operations/project manager
+JD14,10953078,2,RN staff nurse; care planning
+JD14,11807040,1,clinical skills listed but role unclear
+JD14,13385306,0,IT director
+JD14,13565152,0,healthcare sales
+JD14,14062078,2,registered nurse; 8 years
+JD14,14667957,2,RN with 17 years nursing; now chart reviewer
+JD14,16356151,2,RN with 20+ years
+JD14,16407619,0,customer service/office administration
+JD14,17025292,0,IT support
+JD14,18442517,0,software engineer
+JD14,18484846,0,pharmaceutical sales
+JD14,22990761,1,nursing graduate working as patient care technician
+JD14,24061629,1,certified nurse assistant; not RN
+JD14,25834360,1,licensed vocational nurse; not RN
+JD14,31395710,1,licensed practical nurse; not RN
+JD14,37360517,0,sales clerk; HR-type skills
+JD14,51415089,0,marketing/PR consultant
+JD14,56520872,1,nursing-related phone role; RN status unclear
+JD14,75435017,2,charge nurse; med-surg and behavioral health
+JD14,91478356,1,patient care technician
+JD18,13014900,1,long art/graphic career; limited tool evidence
+JD18,14036515,0,office/monitor technician
+JD18,16353584,0,construction foreman
+JD18,18460045,2,graphic/marketing designer; Photoshop; Illustrator; InDesign
+JD18,21283733,2,web/graphic designer; 15 years layout and design
+JD18,22042181,0,claims/customer service
+JD18,24285142,2,graphic designer; 15 years; layout; logos
+JD18,25061645,2,graphic designer
+JD18,25422388,2,graphic designer; print-ready artwork; logos
+JD18,26046064,2,graphic designer; 14 years multimedia
+JD18,26496059,2,graphic designer; Photoshop; Illustrator; InDesign
+JD18,28629430,1,creative director; senior level (seniority cap)
+JD18,29147100,2,multimedia/graphic designer; Adobe suite incl. After Effects
+JD18,37242217,0,IT consultant; web design minor
+JD18,54201930,1,receptionist/marketing coordinator creating ads
+JD18,61634281,0,finance manager
+JD18,62312955,2,graphic artist/designer; Photoshop; Illustrator; InDesign

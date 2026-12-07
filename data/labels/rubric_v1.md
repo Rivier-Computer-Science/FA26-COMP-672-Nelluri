@@ -15,6 +15,12 @@ mechanic) is visible, and this is discussed as a limitation.
 
 Annotators label independently and do not see system names, ranks or scores (the pool is shuffled).
 
+**Suggested grades (A1 only).** For each pooled pair, an AI assistant applied this rubric to propose a
+grade with a one-line reason (`suggestions_{split}.csv`). A1 reviews the full resume for every pair and
+accepts or changes the suggestion; the final grade is A1's. The labeling tool records each suggestion and
+whether it was accepted (`suggested`, `accepted_suggestion` columns), and the acceptance rate is reported.
+A2 never sees the suggestions, so A1–A2 agreement remains an independent check.
+
 ## Grades
 | Grade | Label | Rule |
 |---|---|---|

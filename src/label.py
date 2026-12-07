@@ -36,6 +36,8 @@ def main() -> None:
     ap.add_argument("--annotator", required=True)
     ap.add_argument("--sample", type=float, default=1.0, help="fraction of pairs per JD to label")
     ap.add_argument("--max-words", type=int, default=0, help="truncate resume display (0 = full text)")
+    ap.add_argument("--no-suggestions", action="store_true",
+                    help="hide suggested grades (always hidden for annotators other than A1)")
     args = ap.parse_args()
     cfg = load_config(args.config)
 
@@ -43,6 +45,17 @@ def main() -> None:
     if not path.exists():
         raise SystemExit(f"{path} not found. Run: python -m src.pooling --split {args.split} --annotators {args.annotator}")
     sheet = pd.read_csv(path, dtype=str).fillna("")
+    for col in ("suggested", "accepted_suggestion"):
+        if col not in sheet.columns:
+            sheet[col] = ""
+    # Suggested grades (protocol in rubric_v1.md) are shown only to A1, who verifies each one.
+    # A2 never sees them, so A1-A2 agreement stays an independent check.
+    sugg = {}
+    sugg_path = path.parent / f"suggestions_{args.split}.csv"
+    if args.annotator == "A1" and not args.no_suggestions and sugg_path.exists():
+        sdf = pd.read_csv(sugg_path, dtype=str).fillna("")
+        sugg = {(r.jd_id, r.resume_id): (r.suggested, r.reason) for r in sdf.itertuples()}
+        print(f"Showing suggested grades from {sugg_path.name}: press Enter to accept, or type 0/1/2 to change.")
     if args.sample < 1.0:
         rng = np.random.default_rng(cfg["seed"])
         keep = []
@@ -77,9 +90,18 @@ def main() -> None:
         done = sum(sheet.at[j, "score"] != "" for j in todo_idx)
         print("\n" + "-" * width + f"\n[{done + 1}/{len(todo_idx)}] JD {jd_id} ({jds.loc[jd_id, 'title']})  |  resume {rid}\n" + "-" * width)
         print(wrap(shown, width))
-        ans = input("\nGrade 0/1/2 (n=note on previous, s=skip, b=back, q=quit): ").strip().lower()
+        sg = sugg.get((jd_id, rid))
+        if sg:
+            print(f"\nSUGGESTED: {sg[0]}  ({sg[1]})")
+        prompt = "[Enter]=accept suggestion, " if sg else ""
+        ans = input(f"\nGrade {prompt}0/1/2 (n=note on previous, s=skip, b=back, q=quit): ").strip().lower()
+        if ans == "" and sg:
+            ans = sg[0]
         if ans in {"0", "1", "2"}:
             sheet.at[i, "score"] = ans
+            if sg:
+                sheet.at[i, "suggested"] = sg[0]
+                sheet.at[i, "accepted_suggestion"] = "1" if ans == sg[0] else "0"
             sheet.to_csv(path, index=False)
             prev, pos = i, pos + 1
         elif ans == "n" and prev is not None:
