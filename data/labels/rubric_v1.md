@@ -1,0 +1,49 @@
+# Relevance Labeling Rubric (v1.0, DRAFT: freeze before labeling)
+
+**Task:** given one job description (JD) and one resume, judge how well the resume matches the
+JD's requirements. Judge from the resume text only, with no outside knowledge about the person.
+
+## Who labels
+| Annotator ID | Who | Labels |
+|---|---|---|
+| A1 | Project author (describe background) | all pooled pairs (dev and test) |
+| A2 | TODO: second annotator (describe background) | ≥ 25% of pairs, sampled across JDs |
+
+Annotators label independently and do not see system names, ranks or scores (the pool is shuffled).
+
+## Grades
+| Grade | Label | Rule |
+|---|---|---|
+| **2** | Strong match | Shows most (≈70%+) of the JD's *required* skills or clear equivalents **and** a roughly matching experience level |
+| **1** | Partial match | Same field or role family but missing key required skills, **or** right skills at the wrong seniority |
+| **0** | Not relevant | Different role or field; few required skills; or only incidental keyword overlap |
+
+## Decision rules
+1. **Equivalents count.** A skill counts if the resume describes it in other words, e.g. "Airflow DAGs" counts for "workflow orchestration" and "ETL" counts for "data pipelines". Add each new equivalence you rely on to the log below.
+2. **Evidence over keywords.** A skills list with no supporting experience counts for at most grade 1. Keyword stuffing (a list of terms unrelated to the actual work history) = 0.
+3. **Seniority mismatch** (e.g. a senior JD and an entry-level resume, or the reverse) caps the grade at 1.
+4. **Preferred/"nice to have"** skills never decide between grades 1 and 2; only required skills do.
+5. **Unreadable or garbled resume** = 0, with "parse" in the notes.
+6. When torn between two grades, write the reason in `notes`; do not discuss with the other annotator until agreement is computed.
+
+## Disagreement procedure
+1. Run `python -m src.agreement` **before** any discussion; the reported Cohen's kappa (unweighted and quadratic-weighted) is the agreement number in the report.
+2. Every disagreement is listed in `disagreements.csv`.
+   - **Gap of 1** (0 vs 1, 1 vs 2): the annotators discuss; if still unresolved, take the **lower** grade.
+   - **Gap of 2** (0 vs 2): always discussed; if the rubric was unclear, add a decision rule (new rubric version, see change log).
+3. The final grade and a one-line reason go in `adjudication.csv` (`jd_id,resume_id,final_score,reason`).
+
+## Test-set protection
+- Dev and test JDs are fixed in `data/splits.json` before labeling.
+- Rubric changes after test labeling begins are logged and applied to all test pairs.
+- Test labels are never used for tuning (`tune_hybrid` and all design choices use dev only).
+
+## Equivalence log
+| Term in JD | Accepted equivalent in resume | Added (date) |
+|---|---|---|
+| | | |
+
+## Change log
+| Version | Date | Change |
+|---|---|---|
+| 1.0 | TODO | Frozen after practice round on N pairs |

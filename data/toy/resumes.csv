@@ -1,0 +1,13 @@
+resume_id,category,text
+R01,data,"Data engineer with five years building ETL processes in Python and SQL. Designed Apache Airflow DAGs to orchestrate nightly data integration from PostgreSQL and S3 into a Snowflake warehouse. Monitored job failures and reduced pipeline runtime by 40 percent."
+R02,data,"Analytics engineer. Built batch and streaming ingestion jobs with Spark and Kafka, modeled warehouse tables with dbt, and scheduled workflows in Airflow. Comfortable with AWS Glue, Redshift and data quality testing."
+R03,data,"Business analyst who builds Excel reports and Tableau dashboards for sales leadership. Writes basic SQL queries, gathers requirements from stakeholders, and presents monthly KPI reviews."
+R04,data,"Keywords: data pipeline, data pipelines, ETL, Airflow, Spark, Kafka, Snowflake, big data, data engineer. Retail cashier for three years handling customer checkout and inventory counts."
+R05,web,"Front-end developer building single page applications in React and TypeScript. Implemented accessible UI components, wrote unit tests with Jest, and integrated REST APIs. Worked closely with designers in Figma."
+R06,web,"Full stack JavaScript developer: Node.js and Express services, React front ends, MongoDB, deployed with Docker on AWS. Mentored two junior developers and led code reviews."
+R07,web,"Graphic designer creating brand identities, print layouts and social media assets in Adobe Illustrator and Photoshop. Some HTML and CSS for email templates."
+R08,hr,"Human resources generalist managing recruiting, onboarding and payroll for a 300 person company. Ran benefits enrollment, maintained HRIS records, and handled employee relations cases."
+R09,hr,"Talent acquisition specialist sourcing engineering candidates on LinkedIn, screening applicants, scheduling interviews and negotiating offers. Built a referral program that doubled hires."
+R10,finance,"Staff accountant responsible for accounts payable, vendor invoice processing, month end close and bank reconciliations in QuickBooks and NetSuite. Prepared audit schedules."
+R11,finance,"Financial analyst building budget forecasts and variance analyses in Excel. Supported FP&A with monthly reporting and presented findings to department heads."
+R12,data,"Machine learning engineer training gradient boosted models and neural networks in Python with scikit-learn and PyTorch. Built feature pipelines and deployed models behind REST APIs on Kubernetes."

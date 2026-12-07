@@ -1,0 +1,1 @@
+Data Engineer. Build and maintain data pipelines that move data from operational databases into our cloud warehouse. Required: Python, SQL, workflow orchestration (for example Airflow), and experience with batch data processing. Nice to have: Spark, dbt.
