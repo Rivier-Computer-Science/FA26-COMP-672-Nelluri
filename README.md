@@ -10,10 +10,11 @@ baseline**? And how much of any difference comes from letting the encoder see th
 
 - **Input:** one JD (English text). **Output:** resumes ranked by score.
 - **Users:** recruiters screening applicants. This is a decision *aid*, not a decision maker (see Ethics).
-- **Primary metric:** nDCG@10 on graded labels (0/1/2), averaged over held-out JDs.
-- **Pre-registered success criterion:** `sbert_chunk − bm25` nDCG@10 ≥ 0.05 **and** the 95% paired
+- **Primary metric:** nDCG@5 on graded labels (0/1/2), averaged over held-out JDs. (Depth 5 matches the
+  labeling pool: the top 5 of each system + 5 random resumes per JD are judged.)
+- **Pre-registered success criterion:** `sbert_chunk − bm25` nDCG@5 ≥ 0.05 **and** the 95% paired
   bootstrap CI (resampled over JDs) excludes 0. A negative or null result is reported as such.
-- **Budget:** CPU only, no paid APIs; about 20 labeled JDs.
+- **Budget:** CPU only, no paid APIs; 22 JDs (6 dev, 16 test), about 410 judged pairs.
 
 ## Systems
 | Name | What it is | Role |
@@ -79,7 +80,7 @@ Toy results show only that the code runs; they are **not** evidence about resume
 | 2 | Fix dev/test split by JD | `python -m src.splits` |
 | 3 | Rankings for pooling (no labels yet) | `python -m src.run_experiment --split dev --no-eval` (repeat for `test`) |
 | 4 | Build blind labeling pools | `python -m src.pooling --split dev` (repeat for `test`) |
-| 5 | Label, then agreement + adjudication → `qrels.csv` | fill `data/labels/sheet_*.csv`, then `python -m src.agreement` |
+| 5 | Label (blind), then agreement + adjudication → `qrels.csv` | `python -m src.label --split dev --annotator A1` (A2: add `--sample 0.25`), repeat for `test`, then `python -m src.agreement` |
 | 6 | Development evaluation + tuning | `python -m src.run_experiment --split dev`, `python -m src.tune_hybrid`, `python -m src.diagnostic truncation` |
 | 7 | **Freeze**: commit config with pinned model revision and α | `git commit` |
 | 8 | Final test evaluation (once) | `python -m src.run_experiment --split test --final` |

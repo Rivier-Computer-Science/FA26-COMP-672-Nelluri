@@ -18,12 +18,12 @@ split:
   dev_fraction: 0.25        # share of job descriptions used for development/tuning
 
 eval:
-  k_values: [5, 10, 20]
-  primary_metric: ndcg@10   # decided before looking at test results
+  k_values: [3, 5]          # pool depth is 5, so metrics deeper than 5 would count unjudged resumes as 0
+  primary_metric: ndcg@5    # decided before any evaluation (matches pool depth 5)
   relevance_threshold: 1    # grade >= this counts as "relevant" for P@k, R@k, MRR
   run_depth: 100            # how many ranked resumes to save per query
   bootstrap_samples: 10000  # paired bootstrap, resampling unit = job description
-  success_delta: 0.05       # pre-registered: proposed - baseline nDCG@10 >= 0.05 AND 95% CI excludes 0
+  success_delta: 0.05       # pre-registered: proposed - baseline nDCG@5 >= 0.05 AND 95% CI excludes 0
 
 # Pairs compared with the paired bootstrap: [baseline, proposed]
 comparisons:
@@ -59,8 +59,8 @@ systems: [tfidf, bm25, sbert_trunc, sbert_chunk, hybrid]
 
 pooling:
   systems: [tfidf, bm25, sbert_trunc, sbert_chunk]
-  depth: 20                 # top-k from each system enters the labeling pool
-  random_extra: 10          # plus random unpooled resumes per JD (estimates missed relevant ones)
+  depth: 5                  # top-k from each system enters the labeling pool
+  random_extra: 5           # plus random unpooled resumes per JD (estimates missed relevant ones)
 
 diagnostic:
   synonyms: configs/synonyms.yaml
