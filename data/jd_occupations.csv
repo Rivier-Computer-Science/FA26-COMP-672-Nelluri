@@ -1,0 +1,23 @@
+jd_id,onet_soc,kaggle_category,title,note
+JD01,15-1252.00,INFORMATION-TECHNOLOGY,Software Developer,
+JD02,15-1244.00,INFORMATION-TECHNOLOGY,Network and Systems Administrator,
+JD03,15-1243.01,INFORMATION-TECHNOLOGY,Data Warehousing Specialist,
+JD04,13-1071.00,HR,Human Resources Specialist,pair with JD05 (seniority)
+JD05,11-3121.00,HR,Human Resources Manager,pair with JD04 (seniority)
+JD06,13-2011.00,ACCOUNTANT,Accountant,pair with JD07 (seniority)
+JD07,43-3031.00,ACCOUNTANT,Bookkeeping and Accounting Clerk,pair with JD06 (seniority)
+JD08,13-2051.00,FINANCE,Financial Analyst,no Core tasks in O*NET; uses Supplemental
+JD09,13-2072.00,BANKING,Loan Officer,
+JD10,41-4012.00,SALES,Sales Representative,pair with JD11 (seniority)
+JD11,11-2022.00,SALES,Sales Manager,pair with JD10 (seniority)
+JD12,25-2021.00,TEACHER,Elementary School Teacher,
+JD13,25-2031.00,TEACHER,Secondary School Teacher,
+JD14,29-1141.00,HEALTHCARE,Registered Nurse,
+JD15,31-9092.00,HEALTHCARE,Medical Assistant,
+JD16,17-2141.00,ENGINEERING,Mechanical Engineer,
+JD17,17-2051.00,ENGINEERING,Civil Engineer,
+JD18,27-1024.00,DESIGNER,Graphic Designer,
+JD19,35-1011.00,CHEF,Chef / Head Cook,
+JD20,11-9021.00,CONSTRUCTION,Construction Manager,
+JD21,49-3011.00,AVIATION,Aircraft Mechanic,
+JD22,27-3031.00,PUBLIC-RELATIONS,Public Relations Specialist,

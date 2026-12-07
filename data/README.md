@@ -41,13 +41,22 @@ Raw resume text is **not** committed (see the copyright caveat below). The resum
   (USDOL/ETA). https://www.onetcenter.org/database.html
 - **License:** Creative Commons Attribution 4.0 International (CC BY 4.0),
   https://www.onetcenter.org/license_db.html
-- **Files used:** Task Statements, Technology Skills and Skills (text versions); exact file names TODO.
-- **Construction:** about 20 occupations matched to the resume categories (1–2 per category across
-  10–12 categories). Each job description is written by the author from that occupation's tasks and
-  skills, mixing exact skill terms with paraphrases. Record the O*NET-SOC code for each `jd_id`.
-- **Format:** `data/raw/job_descriptions.csv` with columns `jd_id,title,text` (optionally `onet_soc`).
-- **Change log:** because the text is adapted, `data/jd_sources.csv` (TODO) lists, for each `jd_id`,
-  the O*NET-SOC code and which task/skill statements were used or reworded, as the license page recommends.
+- **Download:** `db_31_0_text.zip` from https://www.onetcenter.org/dl_files/database/db_31_0_text.zip
+  (no login), downloaded 2026-12-06, SHA-256
+  `6883548adf5fde64cf6f801b35d15519c9225f2732c3cab0e281c652d16b23a9`. Unzip into `data/raw/onet/`.
+- **Files used:** `Occupation Data.txt`, `Task Statements.txt`, `Software Skills.txt`
+  (in release 31.0 the software list is named "Software Skills").
+- **Occupations:** `data/jd_occupations.csv`: 22 occupations matched to 13 resume categories,
+  including four same-field pairs at different seniority (HR specialist/manager, accountant/
+  bookkeeping clerk, sales representative/manager) to test whether systems separate seniority.
+- **Construction (deterministic):** `python -m src.build_jds`. Each JD = O*NET occupation description +
+  its 6 most-endorsed Core tasks (by "Incumbents Responding"; Financial Analysts has no Core tasks, so
+  its first 6 tasks by Task ID are used) + up to 6 "Hot Technology" software items, In-Demand first.
+  O*NET wording is selected and concatenated, not reworded. Lengths: 100–209 words (median 133).
+- **Output (committed, redistributable under CC BY 4.0):** `data/job_descriptions.csv`
+  (`jd_id,title,onet_soc,kaggle_category,text`).
+- **Change log:** `data/jd_sources.csv` lists, for each `jd_id`, the O*NET-SOC code, the exact task IDs
+  and software items used, and the modification made, as the license page recommends.
 - **Required attribution (keep in this README and in the report):**
   > This project includes information from the O*NET 31.0 Database by the U.S. Department of Labor,
   > Employment and Training Administration (USDOL/ETA). Used under the CC BY 4.0 license. O*NET® is a
@@ -66,7 +75,8 @@ Raw resume text is **not** committed (see the copyright caveat below). The resum
 
 ## Reproduce
 ```powershell
-python -m src.ingest --resumes data/raw/Resume.csv --resume-id-col ID --resume-text-col Resume_str --resume-category-col Category --jds data/raw/job_descriptions.csv
+python -m src.build_jds
+python -m src.ingest --resumes data/raw/Resume.csv --resume-id-col ID --resume-text-col Resume_str --resume-category-col Category --jds data/job_descriptions.csv
 python -m src.splits
 ```
 Ingest rules: NFKC normalization, PII removal, drop resumes under 30 words, drop exact

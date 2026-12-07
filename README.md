@@ -74,7 +74,8 @@ Toy results show only that the code runs; they are **not** evidence about resume
 ## Full workflow (run in this order)
 | # | Step | Command |
 |---|---|---|
-| 1 | Ingest + freeze corpus | `python -m src.ingest --resumes data/raw/<file>.csv ... --jds data/raw/job_descriptions.csv` |
+| 0 | Build JDs from O*NET | `python -m src.build_jds` |
+| 1 | Ingest + freeze corpus | `python -m src.ingest --resumes data/raw/Resume.csv --resume-id-col ID --resume-text-col Resume_str --resume-category-col Category --jds data/job_descriptions.csv` |
 | 2 | Fix dev/test split by JD | `python -m src.splits` |
 | 3 | Rankings for pooling (no labels yet) | `python -m src.run_experiment --split dev --no-eval` (repeat for `test`) |
 | 4 | Build blind labeling pools | `python -m src.pooling --split dev` (repeat for `test`) |
