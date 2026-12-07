@@ -35,6 +35,8 @@ def write_runs(cfg, systems, doc_ids, jds, split) -> dict[str, dict[str, list[st
     timing = {}
     for name, system in systems.items():
         rows, rankings[name] = [], {}
+        if len(jds):
+            system.score(jds.iloc[0]["text"])  # warm-up: model loading is not query latency
         t0 = time.perf_counter()
         for jd in jds.itertuples(index=False):
             ranked = rank(doc_ids, system.score(jd.text), depth)
