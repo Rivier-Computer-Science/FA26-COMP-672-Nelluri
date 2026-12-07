@@ -29,6 +29,9 @@ TECHNICAL_CATEGORIES = {"INFORMATION-TECHNOLOGY", "ENGINEERING"}
 def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("--config")
+    ap.add_argument("--interim-from", metavar="ANNOTATOR",
+                    help="write INTERIM qrels from one annotator's grades (used while adjudication is "
+                         "pending); agreement is still computed and reported as usual")
     args = ap.parse_args()
     cfg = load_config(args.config)
     lab_dir = resolve(cfg["paths"].get("labels_dir", "data/labels"))
@@ -86,6 +89,19 @@ def main() -> None:
     with open(res_dir / "agreement.json", "w", encoding="utf-8") as f:
         json.dump(report, f, indent=2)
 
+    out = resolve(cfg["paths"]["qrels"])
+    if args.interim_from:
+        if args.interim_from not in wide.columns:
+            raise SystemExit(f"No labels from annotator {args.interim_from}")
+        col = wide[args.interim_from].dropna().astype(int).reset_index()
+        col.columns = ["split", "jd_id", "resume_id", "grade"]
+        col[["jd_id", "resume_id", "grade"]].to_csv(out, index=False)
+        with open(out.with_name("qrels_source.json"), "w", encoding="utf-8") as f:
+            json.dump({"source": f"interim: annotator {args.interim_from} only (adjudication pending)",
+                       "n": int(len(col))}, f, indent=2)
+        print(f"Wrote {len(col)} INTERIM judgments from {args.interim_from} -> {out}")
+        return
+
     adj_path = lab_dir / "adjudication.csv"
     adj = pd.read_csv(adj_path, dtype={"jd_id": str, "resume_id": str}) if adj_path.exists() else pd.DataFrame(columns=["jd_id", "resume_id", "final_score", "reason"])
     adj = adj[pd.to_numeric(adj["final_score"], errors="coerce").notna()]  # blank rows = not yet adjudicated
@@ -103,8 +119,9 @@ def main() -> None:
     if missing:
         raise SystemExit(f"{len(missing)} disagreements lack an entry in {adj_path.name} (see disagreements.csv). "
                          f"First: {missing[:3]}")
-    out = resolve(cfg["paths"]["qrels"])
     pd.DataFrame(final, columns=["jd_id", "resume_id", "grade"]).to_csv(out, index=False)
+    with open(out.with_name("qrels_source.json"), "w", encoding="utf-8") as f:
+        json.dump({"source": "adjudicated (agreed + adjudicated + singly labeled)", "n": len(final)}, f, indent=2)
     print(f"Wrote {len(final)} final judgments -> {out}")
 
 

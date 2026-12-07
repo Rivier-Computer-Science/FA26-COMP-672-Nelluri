@@ -53,7 +53,7 @@ dense:
   # sbert_trunc and sbert_chunk, so the ablation changes only how resumes are encoded.
 
 hybrid:
-  alpha: 0.5                # weight on dense score; tune with src.tune_hybrid on dev only
+  alpha: 0.3                # tuned on dev only (src.tune_hybrid -> results/hybrid_alpha_dev.csv)
 
 systems: [tfidf, bm25, sbert_trunc, sbert_chunk, hybrid]
 

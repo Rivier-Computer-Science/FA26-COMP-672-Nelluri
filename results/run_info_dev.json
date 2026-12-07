@@ -1,0 +1,127 @@
+{
+  "split": "dev",
+  "config": {
+    "seed": 672,
+    "paths": {
+      "resumes": "data/processed/resumes.csv",
+      "jds": "data/processed/job_descriptions.csv",
+      "splits": "data/splits.json",
+      "qrels": "data/labels/qrels.csv",
+      "labels_dir": "data/labels",
+      "runs_dir": "runs",
+      "results_dir": "results",
+      "cache_dir": "cache"
+    },
+    "split": {
+      "dev_fraction": 0.25
+    },
+    "eval": {
+      "k_values": [
+        3,
+        5
+      ],
+      "primary_metric": "ndcg@5",
+      "relevance_threshold": 1,
+      "run_depth": 100,
+      "bootstrap_samples": 10000,
+      "success_delta": 0.05
+    },
+    "comparisons": [
+      [
+        "bm25",
+        "sbert_chunk"
+      ],
+      [
+        "sbert_trunc",
+        "sbert_chunk"
+      ],
+      [
+        "tfidf",
+        "bm25"
+      ],
+      [
+        "bm25",
+        "hybrid"
+      ]
+    ],
+    "lexical": {
+      "tfidf": {
+        "sublinear_tf": true,
+        "min_df": 1,
+        "ngram_range": [
+          1,
+          2
+        ]
+      },
+      "bm25": {
+        "k1": 1.2,
+        "b": 0.75
+      }
+    },
+    "dense": {
+      "model_name": "sentence-transformers/all-MiniLM-L6-v2",
+      "revision": "1110a243fdf4706b3f48f1d95db1a4f5529b4d41",
+      "batch_size": 32,
+      "max_seq_length": 256,
+      "chunk_words": 150,
+      "chunk_overlap": 30,
+      "aggregation": "max"
+    },
+    "hybrid": {
+      "alpha": 0.5
+    },
+    "systems": [
+      "tfidf",
+      "bm25",
+      "sbert_trunc",
+      "sbert_chunk",
+      "hybrid"
+    ],
+    "pooling": {
+      "systems": [
+        "tfidf",
+        "bm25",
+        "sbert_trunc",
+        "sbert_chunk"
+      ],
+      "depth": 5,
+      "random_extra": 5
+    },
+    "diagnostic": {
+      "synonyms": "configs/synonyms.yaml",
+      "min_grade": 2
+    }
+  },
+  "config_path": "configs/experiment.yaml",
+  "corpus_sha256": "335206dde06731e3b689c228de5a2a60196b3bbcaa96fcae215ab20342523bba",
+  "n_resumes": 2473,
+  "jd_ids": [
+    "JD02",
+    "JD04",
+    "JD06",
+    "JD11",
+    "JD14",
+    "JD18"
+  ],
+  "index_build_seconds": 7.99,
+  "mean_query_seconds": {
+    "tfidf": 0.01776629999949364,
+    "bm25": 0.0066771666655161726,
+    "sbert_trunc": 0.044636749999578264,
+    "sbert_chunk": 0.046106983335145436,
+    "hybrid": 0.04899021666642511
+  },
+  "model_revision": "1110a243fdf4706b3f48f1d95db1a4f5529b4d41",
+  "environment": {
+    "python": "3.13.5",
+    "platform": "Windows-11-10.0.26200-SP0",
+    "processor": "Intel64 Family 6 Model 186 Stepping 2, GenuineIntel",
+    "git_commit": "80f170be771a6b186ab57ec6ab6146fe9814417c",
+    "numpy": "2.5.5",
+    "pandas": "3.1.2",
+    "sklearn": "1.9.1",
+    "sentence_transformers": "6.3.0",
+    "torch": "2.15.0+cpu",
+    "transformers": "5.26.0"
+  }
+}
