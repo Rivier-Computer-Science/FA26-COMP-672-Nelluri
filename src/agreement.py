@@ -21,7 +21,9 @@ import json
 import pandas as pd
 from sklearn.metrics import cohen_kappa_score, confusion_matrix
 
-from .common import load_config, resolve
+from .common import load_config, load_jds, resolve
+
+TECHNICAL_CATEGORIES = {"INFORMATION-TECHNOLOGY", "ENGINEERING"}
 
 
 def main() -> None:
@@ -64,6 +66,18 @@ def main() -> None:
         dis.to_csv(lab_dir / "disagreements.csv", index=False)
         report["n_disagreements"] = int(len(dis))
         report["n_disagreements_gap2"] = int((dis["gap"] == 2).sum())
+
+        # Agreement per job family: both annotators are technical, so check non-technical JDs separately.
+        family_of = load_jds(cfg).set_index("jd_id")["kaggle_category"].map(
+            lambda c: "technical" if c in TECHNICAL_CATEGORIES else "non-technical") if "kaggle_category" in load_jds(cfg) else {}
+        fam = both.reset_index()["jd_id"].map(family_of).fillna("unknown").values
+        report["by_job_family"] = {}
+        for name in sorted(set(fam)):
+            sub = both[fam == name]
+            kappa = cohen_kappa_score(sub[a1], sub[a2]) if sub[a1].nunique() + sub[a2].nunique() > 2 else float("nan")
+            report["by_job_family"][name] = {"n": int(len(sub)), "cohen_kappa": float(kappa),
+                                             "raw_agreement": float((sub[a1] == sub[a2]).mean())}
+            print(f"  {name}: kappa={kappa:.3f} raw agreement={(sub[a1] == sub[a2]).mean():.2f} on {len(sub)} pairs")
         print(f"kappa={report['cohen_kappa']:.3f} (quadratic {report['cohen_kappa_quadratic']:.3f}) "
               f"on {len(both)} pairs; {len(dis)} disagreements")
     res_dir = resolve(cfg["paths"]["results_dir"])

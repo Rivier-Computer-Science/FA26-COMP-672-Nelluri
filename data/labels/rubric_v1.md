@@ -6,8 +6,12 @@ JD's requirements. Judge from the resume text only, with no outside knowledge ab
 ## Who labels
 | Annotator ID | Who | Labels |
 |---|---|---|
-| A1 | Project author (describe background) | all pooled pairs (dev and test) |
-| A2 | TODO: second annotator (describe background) | ≥ 25% of pairs, sampled across JDs |
+| A1 | Project author; MS in Computer Science, currently an MS in AI student; working as an AI/Python data engineer; has interviewed and evaluated candidates for AI developer roles | all pooled pairs (dev and test) |
+| A2 | Second annotator; MS in Computer Science; working as a data engineer; no hiring experience | ≥ 25% of pairs, sampled across JDs (`--sample 0.25`, seed 672) |
+
+Note: both annotators have technical backgrounds. Agreement is reported per job family (technical vs.
+non-technical JDs) so that any weaker judgment on non-technical roles (e.g. nurse, chef, aircraft
+mechanic) is visible, and this is discussed as a limitation.
 
 Annotators label independently and do not see system names, ranks or scores (the pool is shuffled).
 
