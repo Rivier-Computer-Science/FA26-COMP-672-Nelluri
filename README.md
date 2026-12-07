@@ -81,7 +81,7 @@ Toy results show only that the code runs; they are **not** evidence about resume
 | 2 | Fix dev/test split by JD | `python -m src.splits` |
 | 3 | Rankings for pooling (no labels yet) | `python -m src.run_experiment --split dev --no-eval` (repeat for `test`) |
 | 4 | Build blind labeling pools | `python -m src.pooling --split dev` (repeat for `test`) |
-| 5 | Label (blind), then agreement + adjudication → `qrels.csv` | `python -m src.label --split dev --annotator A1` (A2: add `--sample 0.25`), repeat for `test`, then `python -m src.agreement` |
+| 5 | Label (blind), then agreement + adjudication → `qrels.csv` | `python -m src.label --split dev --annotator A1` (A2: add `--sample 0.25`; re-grade with `--redo`), repeat for `test`, then `python -m src.agreement` (interim: `--interim-from A1`) |
 | 6 | Development evaluation + tuning | `python -m src.run_experiment --split dev`, `python -m src.tune_hybrid`, `python -m src.diagnostic truncation` |
 | 7 | **Freeze**: commit config with pinned model revision and α | `git commit` |
 | 8 | Final test evaluation (once) | `python -m src.run_experiment --split test --final` |
@@ -96,8 +96,25 @@ Toy results show only that the code runs; they are **not** evidence about resume
 | All five systems run; rankings saved (`runs/`) | Done |
 | Truncation diagnostic, label-free system comparison (`src.preliminary`) | Done |
 | Blind labeling pools (414 pairs) and rubric | Done |
-| Relevance labeling (A1 all pairs, A2 25%), agreement, adjudication | In progress |
-| Dev tuning, frozen config, single final test evaluation, substitution diagnostic | After labeling |
+| Relevance labeling: A1 all 414 pairs; A2 dev sample (28 pairs) | Done |
+| Agreement before discussion (κ = 0.125 on 28 dev pairs) | Done |
+| Dev tuning (α = 0.3), frozen config, single final test evaluation, diagnostics | Done, on **interim labels** (A1 only) |
+| A2 test sample, adjudication, re-run of the frozen test evaluation on adjudicated labels | Pending |
+
+## Results (test, 16 JDs, interim A1 labels)
+| System | nDCG@5 [95% CI] |
+|---|---|
+| TF-IDF | 0.589 [0.496, 0.676] |
+| BM25 (baseline) | 0.536 [0.454, 0.623] |
+| SBERT truncated | 0.670 [0.570, 0.770] |
+| SBERT chunked (proposed) | 0.581 [0.474, 0.691] |
+| Hybrid (α = 0.3) | 0.572 [0.489, 0.656] |
+
+Main comparison (chunked − BM25): +0.045 [−0.073, +0.161], so the success criterion is **not met** (null result).
+Full tables: `results/tables_test.md`; agreement: `results/agreement.json`; label source: `data/labels/qrels_source.json`.
+Labels were entered with suggested grades that A1 reviewed (see `data/labels/rubric_v1.md`); the report discusses
+the resulting limitation. After adjudication, `python -m src.agreement` (without `--interim-from`) rebuilds
+`qrels.csv`, and the frozen test evaluation can be re-run.
 
 ## Reproducibility record
 - Seed: `672` (`configs/experiment.yaml`); the split, pooling and bootstrap use it.
