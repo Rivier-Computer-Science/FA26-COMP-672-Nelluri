@@ -93,7 +93,7 @@
       "min_grade": 2
     }
   },
-  "config_path": "C:\\Users\\rajas\\Claude\\Projects\\FA26-COMP-672-Nelluri\\configs\\experiment.yaml",
+  "config_path": "configs/experiment.yaml",
   "corpus_sha256": "335206dde06731e3b689c228de5a2a60196b3bbcaa96fcae215ab20342523bba",
   "n_resumes": 2473,
   "jd_ids": [

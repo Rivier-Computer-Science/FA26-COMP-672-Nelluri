@@ -21,7 +21,10 @@ def load_config(path: str | Path | None = None) -> dict:
     path = Path(path) if path else DEFAULT_CONFIG
     with open(path, encoding="utf-8") as f:
         cfg = yaml.safe_load(f)
-    cfg["_config_path"] = str(path)
+    try:
+        cfg["_config_path"] = str(path.resolve().relative_to(REPO_ROOT)).replace("\\", "/")
+    except ValueError:
+        cfg["_config_path"] = path.name
     return cfg
 
 

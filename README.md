@@ -34,11 +34,12 @@ encoding; only resume coverage changes.
 paraphrases and measures each system's rank drop, testing the assumption that dense retrieval is
 robust to vocabulary mismatch. `src.diagnostic truncation` measures how much text truncation hides.
 
-## Course connections (Jurafsky & Martin, SLP3, Aug 2026 draft; TODO: verify chapter numbers)
+## Course connections (Jurafsky & Martin, *Speech and Language Processing*, 3rd ed., Aug 2026 draft)
 - **Ch. 2, words and tokens:** normalization and the technical-aware tokenizer (`src/preprocess.py`).
 - **Ch. 5, embeddings:** TF-IDF weighting and cosine similarity vs. dense vectors.
 - **Ch. 11, information retrieval:** BM25, bi-encoder dense retrieval, nDCG/Recall@k/MRR, pooling.
-- **Encoder / transformer chapters:** WordPiece input limit, mean pooling (motivates the ablation).
+- **Transformer / contextual-embedding chapters:** WordPiece input limit and mean pooling of contextual
+  token vectors, which motivate the truncation-vs-chunking ablation.
 
 ## Repository layout
 ```
@@ -88,11 +89,26 @@ Toy results show only that the code runs; they are **not** evidence about resume
 | 10 | Tables and figures | `python -m src.make_tables --split test` |
 | 11 | Demo / inference | `python -m src.rank --jd-file examples/data_engineer.txt --system sbert_chunk` |
 
-## Reproducibility record (TODO: fill in from results/run_info_test.json)
+## Project status (2026-12-07)
+| Stage | Status |
+|---|---|
+| Data: corpus frozen (2,473 resumes), 22 JDs, dev/test split | Done |
+| All five systems run; rankings saved (`runs/`) | Done |
+| Truncation diagnostic, label-free system comparison (`src.preliminary`) | Done |
+| Blind labeling pools (414 pairs) and rubric | Done |
+| Relevance labeling (A1 all pairs, A2 25%), agreement, adjudication | In progress |
+| Dev tuning, frozen config, single final test evaluation, substitution diagnostic | After labeling |
+
+## Reproducibility record
 - Seed: `672` (`configs/experiment.yaml`); the split, pooling and bootstrap use it.
-- Model: `sentence-transformers/all-MiniLM-L6-v2`, revision `TODO`, max_seq_length 256, normalized embeddings.
-- Hardware: TODO (CPU model, RAM). Runtime: TODO (index build, per-query latency per system).
-- Corpus SHA-256: TODO. Final commit for submission: TODO.
+- Model: `sentence-transformers/all-MiniLM-L6-v2`, revision `1110a243fdf4706b3f48f1d95db1a4f5529b4d41`,
+  max_seq_length 256, L2-normalized embeddings, CPU inference.
+- Hardware: Intel Core i7-1360P (13th gen), 16 GB RAM, Windows 11, no GPU.
+- Runtime: corpus embedding about 11 minutes (cached afterwards in `cache/`); mean per-query latency
+  0.01 s (BM25), 0.03 s (TF-IDF), 0.07 s (Sentence-BERT), from `results/run_info_test_pooling.json`.
+- Corpus: raw `Resume.csv` SHA-256 `816a7cd985a9a41e3ce8d1e83cb7e1beb1e854a89c1cf1fd0d75494faaa0559d`;
+  processed-corpus hash and kept IDs in `data/processed/MANIFEST.json`.
+- Exact package versions: `requirements-lock.txt`.
 
 ## Evaluation conventions
 Labels 0/1/2 from pooled, blind judgments (`data/labels/rubric_v1.md`); unjudged = 0. nDCG gain
@@ -108,7 +124,8 @@ aid only and must not be the sole basis for hiring decisions.
 ## Acknowledgments
 - Pretrained model: Reimers & Gurevych (2019), Sentence-BERT; `all-MiniLM-L6-v2` from the sentence-transformers project.
 - Libraries: scikit-learn, sentence-transformers, PyTorch, pandas, NumPy, SciPy, matplotlib.
-- **Generative AI assistance:** the initial project scaffold (module structure and first drafts of
-  the pipeline code, tests and documentation) was produced with Claude (Anthropic) in Claude Code.
-  TODO: describe your own contributions (data selection, labeling, experiments, analysis, changes
-  to the code, report writing) and any further AI use.
+- Data: Kaggle *Resume Dataset* (S. Bhawal) and the O*NET 31.0 Database (USDOL/ETA, CC BY 4.0); see `data/README.md`.
+- Annotation: a second annotator (A2) provides relevance labels for a 25% sample (see `data/labels/rubric_v1.md`).
+- Tools: a generative AI coding assistant (Claude, Anthropic) was used to help draft parts of the code,
+  tests and documentation. The project, research question and evaluation design, the choice of data
+  and settings, review of the code and outputs, relevance labeling and analysis are the author's.

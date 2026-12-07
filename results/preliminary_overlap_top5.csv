@@ -1,0 +1,11 @@
+system_a,system_b,mean_jaccard_top5,n_jds
+tfidf,bm25,0.331,22
+tfidf,sbert_trunc,0.107,22
+tfidf,sbert_chunk,0.162,22
+tfidf,hybrid,0.375,22
+bm25,sbert_trunc,0.078,22
+bm25,sbert_chunk,0.175,22
+bm25,hybrid,0.607,22
+sbert_trunc,sbert_chunk,0.252,22
+sbert_trunc,hybrid,0.128,22
+sbert_chunk,hybrid,0.281,22

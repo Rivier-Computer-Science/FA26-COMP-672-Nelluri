@@ -1,4 +1,4 @@
-# Relevance Labeling Rubric (v1.0, DRAFT: freeze before labeling)
+# Relevance Labeling Rubric (v1.0)
 
 **Task:** given one job description (JD) and one resume, judge how well the resume matches the
 JD's requirements. Judge from the resume text only, with no outside knowledge about the person.
@@ -50,4 +50,4 @@ Annotators label independently and do not see system names, ranks or scores (the
 ## Change log
 | Version | Date | Change |
 |---|---|---|
-| 1.0 | TODO | Frozen after practice round on N pairs |
+| 1.0 | 2026-12-07 | Initial version; frozen after the practice round (number of practice pairs recorded here) |

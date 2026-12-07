@@ -1,0 +1,6 @@
+system,dev_category_proxy_p@5,n_dev_jds
+tfidf,0.667,6
+bm25,0.567,6
+sbert_trunc,0.8,6
+sbert_chunk,0.767,6
+hybrid,0.7,6

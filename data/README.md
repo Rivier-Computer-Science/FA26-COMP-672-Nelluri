@@ -26,8 +26,8 @@ Raw resume text is **not** committed (see the copyright caveat below). The resum
   Engineering, Accountant, Banking, Sales, Construction). PDFs are also included but not used.
 - **Download:** requires a free Kaggle account. Download the archive and place `Resume/Resume.csv`
   at `data/raw/Resume.csv`.
-- **Download date:** TODO
-- **Raw file SHA-256:** TODO (recorded automatically in `processed/MANIFEST.json`)
+- **Download date:** 2026-12-07
+- **Raw file SHA-256:** `816a7cd985a9a41e3ce8d1e83cb7e1beb1e854a89c1cf1fd0d75494faaa0559d` (also in `processed/MANIFEST.json`)
 - **Columns used:** `ID` → `--resume-id-col`, `Resume_str` → `--resume-text-col`,
   `Category` → `--resume-category-col`. `Resume_html` is ignored.
 - **Personal information:** the source resumes are templates/examples rather than real applicants'
@@ -60,10 +60,9 @@ Raw resume text is **not** committed (see the copyright caveat below). The resum
 - **Required attribution (keep in this README and in the report):**
   > This project includes information from the O*NET 31.0 Database by the U.S. Department of Labor,
   > Employment and Training Administration (USDOL/ETA). Used under the CC BY 4.0 license. O*NET® is a
-  > trademark of USDOL/ETA. [YOUR NAME] has modified all or some of this information. USDOL/ETA
+  > trademark of USDOL/ETA. Raja Srinivas Nelluri has modified all or some of this information. USDOL/ETA
   > has not approved, endorsed, or tested these modifications.
 
-  (TODO: replace [YOUR NAME] with your name as you want it credited.)
 
 ## Considered and not used
 | Dataset | Reason |

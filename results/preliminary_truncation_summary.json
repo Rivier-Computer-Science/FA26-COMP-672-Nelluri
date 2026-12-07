@@ -1,0 +1,8 @@
+{
+  "n_resumes": 2473,
+  "median_wordpieces": 976,
+  "p25_wordpieces": 831,
+  "p75_wordpieces": 1217,
+  "share_over_256": 0.99,
+  "mean_share_unseen_truncated": 0.702
+}
