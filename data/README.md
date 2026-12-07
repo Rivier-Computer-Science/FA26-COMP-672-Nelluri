@@ -10,27 +10,63 @@
 | `labels/` | yes | Rubric, labeling sheets, judgments, disagreements, adjudication, final `qrels.csv` |
 | `toy/` | yes | Tiny **synthetic** dataset (12 resumes, 4 JDs) for smoke tests only |
 
-If the dataset's license allows redistribution, you may commit `processed/`; otherwise the IDs
-in `MANIFEST.json` plus the steps below reproduce it exactly.
+Raw resume text is **not** committed (see the copyright caveat below). The resume IDs in
+`MANIFEST.json` plus the steps below reproduce the processed corpus exactly.
 
-## Resume corpus (TODO: fill in once chosen)
-- **Name / source URL:**
-- **License / usage conditions:** (check that academic use is allowed, and whether redistribution is)
-- **Download date:**
-- **Raw file SHA-256:** (printed in `processed/MANIFEST.json`)
-- **Columns used:** id → `--resume-id-col`, text → `--resume-text-col`, category → `--resume-category-col`
-- **Personal information:** describe what the dataset already anonymizes. `src.preprocess` removes
-  emails, URLs and phone numbers; names are not reliably removable with rules.
+## Resume corpus: Kaggle "Resume Dataset"
+- **Source:** Snehaan Bhawal, *Resume Dataset*, Kaggle, version 1 (last updated 2021-08-08).
+  https://www.kaggle.com/datasets/snehaanbhawal/resume-dataset
+- **License as listed on Kaggle:** CC0: Public Domain.
+- **Provenance and caveat:** according to the dataset description, the resumes are *example resumes*
+  scraped from livecareer.com. The CC0 label is the uploader's claim; the underlying text may remain
+  subject to LiveCareer's rights. It is therefore used here for **non-commercial academic research
+  only**, and the raw text is not redistributed in this repository.
+- **Contents:** 2,400+ resumes; CSV columns `ID`, `Resume_str` (plain text), `Resume_html`,
+  `Category` (24 job categories, e.g. HR, Information-Technology, Finance, Healthcare, Teacher,
+  Engineering, Accountant, Banking, Sales, Construction). PDFs are also included but not used.
+- **Download:** requires a free Kaggle account. Download the archive and place `Resume/Resume.csv`
+  at `data/raw/Resume.csv`.
+- **Download date:** TODO
+- **Raw file SHA-256:** TODO (recorded automatically in `processed/MANIFEST.json`)
+- **Columns used:** `ID` → `--resume-id-col`, `Resume_str` → `--resume-text-col`,
+  `Category` → `--resume-category-col`. `Resume_html` is ignored.
+- **Personal information:** the source resumes are templates/examples rather than real applicants'
+  submissions, which lowers (but does not remove) privacy risk. `src.preprocess` also removes
+  emails, URLs and phone numbers; names cannot be reliably removed with rules.
+- **Category labels** are NOT used as relevance labels (they derive from job titles and would favor
+  lexical matching). They are used only to choose which occupations the job descriptions cover.
 
-## Job descriptions (TODO)
-Format: `data/raw/job_descriptions.csv` with columns `jd_id,title,text`.
-Document where each came from. Options that avoid licensing problems: write them yourself,
-or adapt the public-domain task and skill descriptions from O*NET (U.S. Department of Labor).
-Aim for about 20 JDs spread over the occupations present in the resume corpus.
+## Job descriptions: adapted from the O*NET 31.0 Database
+- **Source:** O*NET 31.0 Database, U.S. Department of Labor, Employment and Training Administration
+  (USDOL/ETA). https://www.onetcenter.org/database.html
+- **License:** Creative Commons Attribution 4.0 International (CC BY 4.0),
+  https://www.onetcenter.org/license_db.html
+- **Files used:** Task Statements, Technology Skills and Skills (text versions); exact file names TODO.
+- **Construction:** about 20 occupations matched to the resume categories (1–2 per category across
+  10–12 categories). Each job description is written by the author from that occupation's tasks and
+  skills, mixing exact skill terms with paraphrases. Record the O*NET-SOC code for each `jd_id`.
+- **Format:** `data/raw/job_descriptions.csv` with columns `jd_id,title,text` (optionally `onet_soc`).
+- **Change log:** because the text is adapted, `data/jd_sources.csv` (TODO) lists, for each `jd_id`,
+  the O*NET-SOC code and which task/skill statements were used or reworded, as the license page recommends.
+- **Required attribution (keep in this README and in the report):**
+  > This project includes information from the O*NET 31.0 Database by the U.S. Department of Labor,
+  > Employment and Training Administration (USDOL/ETA). Used under the CC BY 4.0 license. O*NET® is a
+  > trademark of USDOL/ETA. [YOUR NAME] has modified all or some of this information. USDOL/ETA
+  > has not approved, endorsed, or tested these modifications.
+
+  (TODO: replace [YOUR NAME] with your name as you want it credited.)
+
+## Considered and not used
+| Dataset | Reason |
+|---|---|
+| `cnamuangtoun/resume-job-description-fit` (Hugging Face) | No license and no dataset card; label provenance cannot be documented |
+| `saptarshideveloper/resume-score-details`, `0xnbk/resume-ats-score-v1-en` (Hugging Face) | Relevance/ATS scores generated by an LLM, not human judgments |
+| RJDB benchmark (arXiv:2311.06383) | GPT-4-generated resumes and job descriptions; synthetic labels |
+| CareerCorpus (Mendeley Data, CC BY 4.0) | Mostly derived from the same Kaggle resumes; adds little |
 
 ## Reproduce
 ```powershell
-python -m src.ingest --resumes data/raw/<file>.csv --resume-id-col <id> --resume-text-col <text> --resume-category-col <category> --jds data/raw/job_descriptions.csv
+python -m src.ingest --resumes data/raw/Resume.csv --resume-id-col ID --resume-text-col Resume_str --resume-category-col Category --jds data/raw/job_descriptions.csv
 python -m src.splits
 ```
 Ingest rules: NFKC normalization, PII removal, drop resumes under 30 words, drop exact
