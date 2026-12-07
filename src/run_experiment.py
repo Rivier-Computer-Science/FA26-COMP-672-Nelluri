@@ -110,7 +110,8 @@ def main() -> None:
     args = ap.parse_args()
 
     cfg = load_config(args.config)
-    if args.split == "test" and not args.final:
+    # --no-eval on test only writes rankings (needed to build the labeling pool); no metrics are seen.
+    if args.split == "test" and not args.final and not args.no_eval:
         raise SystemExit("Test evaluation is final. Freeze and commit the config, then rerun with --final.")
     if args.split == "test" and git_is_dirty():
         print("WARNING: uncommitted changes to tracked files. Commit first so the test run maps to one commit.")

@@ -1,0 +1,138 @@
+{
+  "split": "test",
+  "config": {
+    "seed": 672,
+    "paths": {
+      "resumes": "data/processed/resumes.csv",
+      "jds": "data/processed/job_descriptions.csv",
+      "splits": "data/splits.json",
+      "qrels": "data/labels/qrels.csv",
+      "labels_dir": "data/labels",
+      "runs_dir": "runs",
+      "results_dir": "results",
+      "cache_dir": "cache"
+    },
+    "split": {
+      "dev_fraction": 0.25
+    },
+    "eval": {
+      "k_values": [
+        5,
+        10,
+        20
+      ],
+      "primary_metric": "ndcg@10",
+      "relevance_threshold": 1,
+      "run_depth": 100,
+      "bootstrap_samples": 10000,
+      "success_delta": 0.05
+    },
+    "comparisons": [
+      [
+        "bm25",
+        "sbert_chunk"
+      ],
+      [
+        "sbert_trunc",
+        "sbert_chunk"
+      ],
+      [
+        "tfidf",
+        "bm25"
+      ],
+      [
+        "bm25",
+        "hybrid"
+      ]
+    ],
+    "lexical": {
+      "tfidf": {
+        "sublinear_tf": true,
+        "min_df": 1,
+        "ngram_range": [
+          1,
+          2
+        ]
+      },
+      "bm25": {
+        "k1": 1.2,
+        "b": 0.75
+      }
+    },
+    "dense": {
+      "model_name": "sentence-transformers/all-MiniLM-L6-v2",
+      "revision": "1110a243fdf4706b3f48f1d95db1a4f5529b4d41",
+      "batch_size": 32,
+      "max_seq_length": 256,
+      "chunk_words": 150,
+      "chunk_overlap": 30,
+      "aggregation": "max"
+    },
+    "hybrid": {
+      "alpha": 0.5
+    },
+    "systems": [
+      "tfidf",
+      "bm25",
+      "sbert_trunc",
+      "sbert_chunk",
+      "hybrid"
+    ],
+    "pooling": {
+      "systems": [
+        "tfidf",
+        "bm25",
+        "sbert_trunc",
+        "sbert_chunk"
+      ],
+      "depth": 20,
+      "random_extra": 10
+    },
+    "diagnostic": {
+      "synonyms": "configs/synonyms.yaml",
+      "min_grade": 2
+    }
+  },
+  "config_path": "C:\\Users\\rajas\\Claude\\Projects\\FA26-COMP-672-Nelluri\\configs\\experiment.yaml",
+  "corpus_sha256": "335206dde06731e3b689c228de5a2a60196b3bbcaa96fcae215ab20342523bba",
+  "n_resumes": 2473,
+  "jd_ids": [
+    "JD01",
+    "JD03",
+    "JD05",
+    "JD07",
+    "JD08",
+    "JD09",
+    "JD10",
+    "JD12",
+    "JD13",
+    "JD15",
+    "JD16",
+    "JD17",
+    "JD19",
+    "JD20",
+    "JD21",
+    "JD22"
+  ],
+  "index_build_seconds": 11.63,
+  "mean_query_seconds": {
+    "tfidf": 0.02760537500034843,
+    "bm25": 0.009832112499680079,
+    "sbert_trunc": 0.06735376874985377,
+    "sbert_chunk": 0.0749046000000817,
+    "hybrid": 0.07944029999998747
+  },
+  "model_revision": "1110a243fdf4706b3f48f1d95db1a4f5529b4d41",
+  "environment": {
+    "python": "3.13.5",
+    "platform": "Windows-11-10.0.26200-SP0",
+    "processor": "Intel64 Family 6 Model 186 Stepping 2, GenuineIntel",
+    "git_commit": "235572d80543291aa84d605b7fbf003dbc040575",
+    "numpy": "2.5.5",
+    "pandas": "3.1.2",
+    "sklearn": "1.9.1",
+    "sentence_transformers": "6.3.0",
+    "torch": "2.15.0+cpu",
+    "transformers": "5.26.0"
+  }
+}
