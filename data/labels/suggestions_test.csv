@@ -1,0 +1,306 @@
+jd_id,resume_id,suggested,reason
+JD01,11813872,1,senior data-solutions executive; not hands-on development
+JD01,12011623,1,analytics (SAS/SQL/modeling); not software development
+JD01,12144825,2,software developer; C++; full SDLC
+JD01,13405733,1,IT director; application support oversight
+JD01,19796840,1,IT auditor with PeopleSoft/SQL tooling
+JD01,21156767,1,BI/SQL consultant; partial development
+JD01,24643412,2,25 years designing programs; C/C++/Java
+JD01,26673507,0,banking/finance
+JD01,26801767,1,IT director; architecture leadership
+JD01,30223363,1,business systems analyst with some C++/Java
+JD01,30757456,0,fitness center director
+JD01,36434348,1,IT manager with some web development
+JD01,37242217,1,IT consultant; web development minor
+JD01,39413067,1,IT consultant with some software development
+JD01,43378989,2,consultant doing object-oriented design and programming
+JD01,44115326,0,systems administration; not development
+JD01,46260230,0,PC repair/IT support
+JD01,51588273,1,software engineering manager; senior (seniority cap)
+JD01,62994611,2,software developer; C#; Python; APIs
+JD01,70750649,0,PR director
+JD01,98348532,1,Teradata database engineer; SQL focus
+JD01,98389424,0,military network maintenance
+JD03,11698189,0,HR employee relations
+JD03,13149176,0,engineering lab technician
+JD03,14871762,1,BI data analyst; not warehouse engineering
+JD03,15433732,0,marketing manager
+JD03,16356151,0,nurse
+JD03,17641670,0,IT/networking specialist
+JD03,18067556,1,master data management; data quality
+JD03,21156767,1,BI reporting and SQL
+JD03,24610685,0,sales engineer
+JD03,25047127,0,administrative support
+JD03,25810233,0,sales manager
+JD03,27529455,0,instructional designer
+JD03,28790806,2,ETL developer; worked as data warehouse specialist
+JD03,30863060,0,entry-level claims seeker; SQL listed only
+JD03,37764298,0,desktop IT consultant
+JD03,79541391,0,IT assistant/customer service
+JD03,98348532,2,Teradata data warehouse engineer; SQL; loads
+JD05,11188218,0,customer service/administration
+JD05,11480899,2,HR manager; employee relations; training
+JD05,12786012,1,HR coordinator; below manager level
+JD05,14225422,2,HR manager/generalist; employment law; benefits
+JD05,15375009,2,senior HR manager; compliance; benefits
+JD05,18316239,1,HR generalist; not manager level
+JD05,19473948,0,office/customer service
+JD05,21060367,0,culinary instructor
+JD05,23011221,2,HR manager
+JD05,23760084,0,sales manager
+JD05,30163002,1,administrative assistant moving into HR
+JD05,32947778,2,HR manager
+JD05,34740556,2,senior HR business partner; employee relations
+JD05,38059130,2,HR manager; senior leadership team
+JD05,39970711,2,HR manager; PHR; workforce planning
+JD05,40311088,0,media/PR specialist
+JD05,57667857,1,HR consultant focused on recruiting
+JD05,93112113,2,HR manager; employee and labor relations
+JD07,10674770,1,staff accountant; above clerk level
+JD07,12780508,1,accountant title; mostly banking experience
+JD07,13130984,1,accountant; GL and reconciliations; above clerk level
+JD07,14470533,2,bookkeeper; data entry; 20 years payroll
+JD07,15823995,0,recruiting/project management
+JD07,17556527,2,AP/AR; bank reconciliation; data entry
+JD07,17694572,0,administrative manager
+JD07,20553895,0,sales representative
+JD07,21869994,0,assistant chef
+JD07,22492537,1,bookkeeping background but now finance manager
+JD07,22925443,2,accountant helper; payroll assistance; junior fit
+JD07,23636277,2,AP processing; bookkeeping; QuickBooks; SAP
+JD07,24294778,2,staff accountant keeping records; AR; reconciliations
+JD07,25067742,1,experienced accountant who trains AP/AR staff
+JD07,26167298,0,marketing executive
+JD07,28969385,1,CPA candidate; senior accounting
+JD07,29930479,0,science teacher
+JD07,32385553,0,business development/sales manager
+JD07,32977530,2,clerk with AP/AR and SAP experience
+JD07,37997506,1,accountant; 8 years; above clerk level
+JD07,59777056,1,finance project coordinator; reconciliations
+JD08,10219099,0,maintenance technician
+JD08,12202337,1,investment accountant; Excel modeling
+JD08,14491649,1,staff accountant
+JD08,14517953,0,generic consultant template
+JD08,16300459,1,finance graduate student; entry level
+JD08,16426777,1,finance director; capital investment planning (seniority cap)
+JD08,17131084,2,financial analyst; strategy; Capital IQ/FactSet
+JD08,17392859,1,finance director; cash management
+JD08,17880988,1,finance and operations manager; mostly operations
+JD08,18824120,1,financial analyst intern; modeling
+JD08,19176318,2,senior financial analyst; month-end analysis
+JD08,20880935,1,special finance manager; risk analysis
+JD08,23636277,1,accountant
+JD08,24833063,2,accountant and analyst; 8 years financial data analysis
+JD08,29165698,0,fitness general manager
+JD08,33872500,1,financial institutions examiner; financial analysis
+JD08,33919379,0,pharmacist
+JD08,34758680,2,financial consultant; FP&A
+JD08,36107065,0,research/PR/HR supervisor
+JD08,37370455,1,accountant with financial planning/analysis
+JD08,38441665,1,finance director; accounting background
+JD08,67645662,0,telecom engineering designer
+JD09,10005171,0,media relations
+JD09,11637468,1,senior lending officer/VP; executive level
+JD09,11842274,0,bartender
+JD09,15083600,1,financial/business analyst
+JD09,16172429,1,bank examiner; credit review
+JD09,16300459,0,finance graduate student
+JD09,18509268,0,merchandising
+JD09,18882984,1,loan assistant; junior lending role
+JD09,19362586,1,mortgage processing and underwriting QA
+JD09,19374660,0,program assistant
+JD09,23354541,1,dealership finance manager; credit decisions
+JD09,23631188,0,accounts payable
+JD09,27397245,0,store manager
+JD09,29297393,0,real estate sales/customer service
+JD09,29406313,1,lending executive; strategic level
+JD09,3547447,1,mortgage foreclosure specialist seeking lending
+JD09,37931076,0,finance assistant/administration
+JD09,38897568,1,commercial loan document operations
+JD09,70667011,1,mortgage operations manager; banking officer
+JD09,73448369,0,patient advocate
+JD09,90629382,0,marketing/sales
+JD09,93436805,0,executive assistant
+JD10,10138632,1,sales manager; above representative level
+JD10,10176013,0,construction estimator
+JD10,12351749,0,analytics student
+JD10,15313140,0,counselor
+JD10,15699744,1,marketing and sales manager
+JD10,16121015,1,retail sales associate
+JD10,18365791,0,accountant
+JD10,20553895,2,business development rep; inside sales; closing
+JD10,23782450,1,hospitality sales manager
+JD10,25315791,1,retail sales
+JD10,26780935,1,seeking outside sales; lead development
+JD10,30529547,0,cashier
+JD10,31454430,1,retail sales representative
+JD10,37540732,1,20 years sales management; senior
+JD10,50328713,0,engineering intern
+JD10,58428843,1,retail sales/merchandiser
+JD10,79759716,1,head of business development; senior
+JD12,12467531,1,experienced teacher seeking to leave teaching; grade level unclear
+JD12,12472574,0,QA engineering lead
+JD12,13328680,0,digital media director
+JD12,17694454,0,shift supervisor
+JD12,18460045,0,graphic designer
+JD12,19464810,0,administrative professional despite teacher title
+JD12,22510753,1,early-childhood teacher seeking coordinator role
+JD12,27066370,0,construction project coordinator
+JD12,27524018,1,assistant teacher/child care; junior
+JD12,28086303,2,elementary and middle school teacher
+JD12,29510501,1,lead (early-childhood) teacher seeking coordinator role
+JD12,35389360,0,IT systems installer
+JD12,36206485,2,elementary school teacher; many years
+JD12,63391085,1,teacher focused on child development; limited detail
+JD12,75950464,1,former teacher/parent liaison; now recruiter
+JD12,76196367,2,classroom teacher; 20 years with young learners
+JD12,86597425,1,history teacher (secondary) seeking admin work
+JD13,12467531,1,experienced teacher seeking to leave teaching
+JD13,17694454,0,shift supervisor
+JD13,19464810,0,administrative professional
+JD13,22510753,1,early-childhood teacher; wrong level
+JD13,23752500,1,language arts teacher; elementary/middle level
+JD13,25070914,0,PR executive
+JD13,25258040,0,health operations consultant
+JD13,27524018,0,assistant teacher/child care
+JD13,28086303,1,elementary/middle teacher; partial level match
+JD13,29486525,2,27 years teaching chemistry/physics/math
+JD13,29510501,1,early-childhood lead teacher; wrong level
+JD13,34131484,0,sales associate
+JD13,36206485,1,elementary teacher; wrong level
+JD13,36970996,0,sales consultant
+JD13,63391085,1,teacher; limited detail; level unclear
+JD13,75950464,1,former teacher/parent liaison
+JD13,76196367,1,teacher of young learners; wrong level
+JD13,83566455,0,merchandising analyst
+JD13,86597425,2,history teacher (secondary subject)
+JD15,10568183,1,medical support assistant; administrative side only
+JD15,11995013,1,supervisor with vital-signs charting
+JD15,12202337,0,investment accountant
+JD15,13342150,1,patient service representative; front-office only
+JD15,16861758,0,HR assistant
+JD15,17545780,1,healthcare administrator; senior
+JD15,19518606,0,merchant services
+JD15,23804341,0,receptionist (non-medical)
+JD15,28206098,0,customer service/telesales
+JD15,28623782,0,finance specialist
+JD15,28974459,2,medical assistant; clinical and clerical
+JD15,29221006,0,aviation safety assistant
+JD15,37402097,2,medical assistant; clinical skills
+JD15,41910253,1,healthcare associate; EPIC; billing
+JD15,43994605,1,military healthcare support; supervisory
+JD15,45907524,0,administrative assistant; claims
+JD15,47470864,0,HR/office assistant
+JD15,55500538,0,forestry/community development
+JD15,93459677,0,SAP consultant
+JD15,99033098,0,cashier
+JD16,10219099,1,maintenance mechanic technician; not engineer
+JD16,10751444,2,mechanical engineer; product design to manufacturing
+JD16,12802330,0,lead accountant
+JD16,13774329,1,mechanical designer/drafter
+JD16,25608963,1,engineering technician; manufacturing
+JD16,27798860,1,engineering teacher; AutoCAD
+JD16,29134721,0,IT professional
+JD16,30862904,0,HR manager
+JD16,32563518,0,IT project manager
+JD16,35651876,0,hotel maintenance director
+JD16,38047274,0,planner/scheduler
+JD16,39252859,0,graphic designer
+JD16,41506705,2,design engineer
+JD16,62071407,2,mechanical engineer; 25 years manufacturing
+JD16,77828437,1,mechanical engineering intern/new graduate
+JD16,81125166,1,engineering manager; senior
+JD16,94417768,2,senior product designer; full design cycle
+JD17,10554236,0,financial accountant; different field
+JD17,12666174,1,heavy-civil construction scheduler; not engineering design
+JD17,18472240,0,building maintenance/handyman work
+JD17,18827609,0,HR professional; different field
+JD17,21298336,1,entry-level civil engineer (intern); seniority gap
+JD17,22496394,1,CAD drafter in construction; drafting not engineering
+JD17,23818675,1,construction superintendent with drafting/surveying; not design engineer
+JD17,27246366,1,construction manager; adjacent to civil engineering
+JD17,27798860,1,engineering teacher with AutoCAD; not practicing engineer
+JD17,28005884,1,seeking civil engineering technician role; junior
+JD17,28815362,2,civil engineer 10+ years in construction QC/testing
+JD17,32025286,1,construction manager with civil principles; not design engineer
+JD17,32773331,1,construction project engineer/PM; building not civil design
+JD17,35971546,1,construction manager in training; adjacent field
+JD17,46258701,0,HR coordinator; different field
+JD17,67582956,2,civil engineer 16 years; public infrastructure design
+JD17,71499299,0,loan officer; different field
+JD19,10276858,1,food prep cook; below head-cook level
+JD19,12674256,0,sales/PR project manager; different field
+JD19,14663897,2,chef; certified food safety manager
+JD19,19007667,2,experienced catering chef
+JD19,19268120,2,kitchen manager and chef; staff management
+JD19,20001721,0,IT/database student; different field
+JD19,20321582,2,executive chef; menu development and food production
+JD19,20817322,2,executive chef 22 years; manages kitchen staff
+JD19,21869994,1,assistant chef; little stated experience
+JD19,23568731,1,line cook 2 years; below head-cook level
+JD19,26718039,2,experienced catering chef
+JD19,29072179,2,sous chef; supports kitchen operations
+JD19,29449419,2,chef manager; food production management
+JD19,30311202,2,chef leading kitchen staff; food cost control
+JD19,36206485,0,elementary teacher; different field
+JD19,37360517,0,sales clerk with HR skills; different field
+JD19,61322296,2,sous chef; experienced kitchen professional
+JD19,68240723,0,fashion designer; different field
+JD19,91591026,2,executive chef; large-volume meal production
+JD19,92200491,1,fast-food worker; food safety but not cook leadership
+JD20,13774329,0,mechanical designer; not construction management
+JD20,15721849,2,construction regional manager; budgets and subcontractors
+JD20,19471144,1,construction support coordinator; junior role
+JD20,20026169,0,aircraft sales; different field
+JD20,20417897,0,executive assistant; different field
+JD20,21586858,2,senior construction manager; on-site PM
+JD20,24361598,1,assistant construction PM; seniority gap
+JD20,25001005,0,communications consultant; different field
+JD20,26127853,0,fast food manager; different field
+JD20,27243670,2,senior construction and safety project manager
+JD20,27246366,2,senior construction manager; scheduling and budgets
+JD20,27257013,0,PR manager; different field
+JD20,32025286,2,"construction manager; OSHA, subcontractors"
+JD20,37792474,1,construction PM background; current sales role
+JD20,52252936,0,office/HR manager; different field
+JD20,56525735,2,"senior construction PM; permits, codes, site safety"
+JD20,57262959,0,HR training specialist; different field
+JD20,63145386,1,construction PM with finance/purchasing focus
+JD21,10176815,1,aviation electronics technician; avionics not airframe mechanic
+JD21,11804712,2,aviation maintenance manager; fixed and rotor-wing aircraft
+JD21,14248724,0,dental hygienist; different field
+JD21,14589288,2,aircraft mechanic 16 years
+JD21,17483843,1,unmanned aviation technician supervisor
+JD21,18268860,2,aircraft maintenance and inspection 18 years
+JD21,18753367,1,former A&P mechanic; now engineering PM
+JD21,19497420,0,PR/marketing founder; different field
+JD21,22232367,0,aviation records analyst; clerical
+JD21,24799301,0,accountant; different field
+JD21,26958533,0,generic engineer; no aircraft maintenance
+JD21,28669770,0,personal trainer; different field
+JD21,29221006,0,aviation safety office assistant; clerical
+JD21,34689720,0,music teacher; different field
+JD21,38047274,0,planner/nurse assistant; different field
+JD21,38154903,1,aerospace assembler; assembly not maintenance
+JD21,82738323,2,FAA-licensed A&P mechanic
+JD22,10332998,0,attorney; different field
+JD22,11842274,0,bartender; PR mention incidental
+JD22,12567516,1,community program manager with media relations
+JD22,14009087,2,independent PR consultant; media relations
+JD22,14611516,1,claims PR experience; current role property management
+JD22,14667659,0,insurance specialist; different field
+JD22,18436190,2,PR manager; Adobe tools
+JD22,22560013,1,marketing/PR manager focused on visual design
+JD22,22754014,2,PR specialist; media relations
+JD22,23771896,2,PR officer; campaigns and media placement
+JD22,25413261,2,PR/marketing manager; media communications
+JD22,27152464,0,QA engineering manager; different field
+JD22,27419236,0,email marketing implementation; different role
+JD22,31220062,1,marketing coordinator; adjacent field
+JD22,36671891,1,analyst with prior PR/publicist experience
+JD22,45462344,0,retail sales; different field
+JD22,45987048,0,receptionist; different field
+JD22,51508889,0,MDM architect; different field
+JD22,80679862,1,digital marketing/social media; adjacent
+JD22,91197243,2,PR/media relations manager
+JD22,94047639,0,line cook; different field
