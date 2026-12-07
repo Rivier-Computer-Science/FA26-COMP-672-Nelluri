@@ -21,7 +21,7 @@ import json
 import pandas as pd
 from sklearn.metrics import cohen_kappa_score, confusion_matrix
 
-from .common import load_config, load_jds, resolve
+from .common import load_config, resolve
 
 TECHNICAL_CATEGORIES = {"INFORMATION-TECHNOLOGY", "ENGINEERING"}
 
@@ -68,9 +68,10 @@ def main() -> None:
         report["n_disagreements_gap2"] = int((dis["gap"] == 2).sum())
 
         # Agreement per job family: both annotators are technical, so check non-technical JDs separately.
-        family_of = load_jds(cfg).set_index("jd_id")["kaggle_category"].map(
-            lambda c: "technical" if c in TECHNICAL_CATEGORIES else "non-technical") if "kaggle_category" in load_jds(cfg) else {}
-        fam = both.reset_index()["jd_id"].map(family_of).fillna("unknown").values
+        occ = pd.read_csv(resolve(cfg["paths"].get("jd_occupations", "data/jd_occupations.csv")), dtype=str)
+        family_of = occ.set_index("jd_id")["kaggle_category"].map(
+            lambda c: "technical" if c in TECHNICAL_CATEGORIES else "non-technical")
+        fam = both.reset_index()["jd_id"].map(family_of).astype(object).fillna("unknown").values
         report["by_job_family"] = {}
         for name in sorted(set(fam)):
             sub = both[fam == name]
@@ -87,7 +88,8 @@ def main() -> None:
 
     adj_path = lab_dir / "adjudication.csv"
     adj = pd.read_csv(adj_path, dtype={"jd_id": str, "resume_id": str}) if adj_path.exists() else pd.DataFrame(columns=["jd_id", "resume_id", "final_score", "reason"])
-    adj_map = {(r.jd_id, r.resume_id): int(r.final_score) for r in adj.itertuples()}
+    adj = adj[pd.to_numeric(adj["final_score"], errors="coerce").notna()]  # blank rows = not yet adjudicated
+    adj_map = {(r.jd_id, r.resume_id): int(float(r.final_score)) for r in adj.itertuples()}
 
     final, missing = [], []
     for (split, jd, rid), row in wide.iterrows():
