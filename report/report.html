@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>Resume and Job Description Matching: Lexical vs. Dense Retrieval</title>
+<style>
+@page { size: Letter; margin: 1in; }
+body { font-family: "Times New Roman", Times, serif; font-size: 12pt; line-height: 1.5; color: #000; }
+h1 { font-size: 17pt; text-align: center; margin: 0 0 4pt; }
+.author { text-align: center; margin: 0 0 14pt; font-size: 11pt; }
+h2 { font-size: 13pt; margin: 16pt 0 5pt; border-bottom: 0.6pt solid #555; padding-bottom: 2pt; }
+h3 { font-size: 11.5pt; margin: 10pt 0 3pt; }
+p { margin: 0 0 7pt; text-align: justify; }
+.abstract { margin: 0 0.35in 10pt; font-size: 10.8pt; }
+table { border-collapse: collapse; margin: 6pt auto 4pt; font-size: 10.5pt; }
+th, td { border: 0.6pt solid #777; padding: 2.5pt 6pt; text-align: left; vertical-align: top; }
+th { background: #eee; }
+.cap { font-size: 9.8pt; text-align: center; margin: 2pt 0 10pt; }
+code { font-family: Consolas, monospace; font-size: 9.6pt; }
+ul, ol { margin: 0 0 7pt 0; padding-left: 20pt; } li { margin-bottom: 2pt; }
+.refs p { text-align: left; padding-left: 18pt; text-indent: -18pt; font-size: 10.5pt; }
+.pb { page-break-before: always; }
+</style></head><body>
+
+<h1>Resume and Job Description Matching:<br>Lexical vs. Dense Retrieval with Sentence-BERT</h1>
+<div class="author">Raja Srinivas Nelluri<br>COMP 672 Speech and Language Processing, Rivier University, Fall 2026<br>
+Repository: github.com/Rivier-Computer-Science/FA26-COMP-672-Nelluri</div>
+
+<div class="abstract"><b>Abstract.</b> Resume screening tools often rely on keyword overlap, which misses candidates who
+describe the same skill in different words. This project asks whether dense retrieval with a pretrained
+Sentence-BERT bi-encoder ranks relevant resumes higher than a BM25 lexical baseline, and how much of any
+difference depends on letting the encoder read the whole resume rather than only its first 256 word pieces.
+I built a reproducible pipeline over a frozen corpus of 2,473 public resumes and 22 job descriptions
+constructed from the O*NET 31.0 database, with five systems (TF-IDF, BM25, truncated and chunked Sentence-BERT,
+and a BM25/dense hybrid), a job-description-level dev/test split, blind pooled relevance labeling with a
+fixed rubric and two annotators, nDCG@5 as the pre-registered primary metric, and paired bootstrap confidence
+intervals. Label-free measurements already show that (i) 99% of resumes exceed the encoder's input limit, so a
+truncated encoder never sees about 70% of an average resume, and (ii) lexical and dense systems retrieve
+largely different resumes (mean top-5 Jaccard overlap 0.18 between BM25 and chunked Sentence-BERT). Relevance
+labeling of the 414 pooled pairs is in progress; the labeled comparison will be run once on the held-out test
+set after the configuration is frozen on the development set.</div>
+
+<h2>1. Problem Statement and Motivation</h2>
+<p>Recruiters and applicant-tracking systems must find, among hundreds of resumes, the few that match a job's
+requirements. Keyword matching is transparent and fast, but it fails when a job description and a resume use
+different vocabulary for the same skill: a posting may ask for "workflow orchestration" while a resume says
+"Airflow DAGs", or ask for "data pipelines" while the resume says "ETL". Pretrained sentence encoders map texts
+with similar meaning to nearby vectors and could close this gap, but they bring their own risks, including an
+input-length limit far shorter than a typical resume.</p>
+<p><b>Experimental question.</b> On held-out English job descriptions, does dense retrieval with a pretrained
+Sentence-BERT bi-encoder (resumes encoded in overlapping chunks) rank relevant resumes higher than BM25?</p>
+<p><b>Secondary (ablation) question.</b> With the model, corpus, split and job-description encoding held fixed,
+how much does it matter whether the encoder sees the whole resume (chunking) or only its first 256 word pieces
+(truncation)?</p>
+<p><b>Success criterion (fixed before any evaluation).</b> The proposed system succeeds if its mean nDCG@5 exceeds
+BM25 by at least 0.05 <i>and</i> the 95% paired bootstrap confidence interval of the difference, resampled over test
+job descriptions, excludes zero. A smaller or non-significant difference is reported as a null result.</p>
+<p><b>Users and scope.</b> The intended user is a recruiter using the ranking as a screening aid, never as a
+decision. Input: one English job description. Output: the corpus of resumes ranked by score. Compute budget:
+one laptop CPU (Intel Core i7-1360P, 16 GB RAM), no GPU and no paid APIs.</p>
+
+<h2>2. Data and Task Description</h2>
+<h3>2.1 Resume corpus</h3>
+<p>The corpus is the Kaggle <i>Resume Dataset</i> (Bhawal, 2021), 2,484 English resumes in 24 job categories,
+listed on Kaggle under CC0. According to its description the resumes are example resumes collected from
+livecareer.com, so the underlying text may remain subject to that site's rights; the data is used here for
+non-commercial academic research only and the raw text is not redistributed in the repository (only resume IDs
+and file hashes are). Ingestion (<code>src/ingest.py</code>) applies Unicode NFKC normalization, removes e-mail
+addresses, URLs and phone numbers, drops resumes under 30 words, exact duplicates and near-duplicates (TF-IDF cosine
+&ge; 0.95). 2,473 resumes remain (1 empty, 2 exact and 8 near duplicates removed); all kept and dropped IDs and the
+SHA-256 of the raw and processed files are recorded in <code>data/processed/MANIFEST.json</code>. The corpus is
+frozen and shared by all systems and both splits.</p>
+<h3>2.2 Job descriptions (queries)</h3>
+<p>Public job postings carry licensing problems, so 22 job descriptions were constructed deterministically
+(<code>src/build_jds.py</code>) from the O*NET 31.0 Database (USDOL/ETA, CC BY 4.0). Each covers an occupation matching a
+resume category (13 categories, e.g. software developer, registered nurse, chef, aircraft mechanic) and combines the
+O*NET occupation description, its six most-endorsed Core tasks and up to six "Hot Technology" software items. Three
+same-field pairs at different seniority (HR specialist/manager, accountant/bookkeeping clerk, sales
+representative/manager) test whether systems separate seniority. O*NET wording is task-oriented ("Confer with...",
+"Prepare..."), unlike resume wording, which provides natural vocabulary mismatch. Lengths are 100&ndash;209 words.
+The exact task IDs and software items used for each job description are logged in <code>data/jd_sources.csv</code>.</p>
+<h3>2.3 Splits and leakage control</h3>
+<p>Because every relevance judgment belongs to a job description, the split unit is the job description: 6 for
+development (tuning) and 16 for test, drawn once with seed 672 and saved in <code>data/splits.json</code>
+(<code>src/splits.py</code> refuses to overwrite it). All tuning (hybrid weight, any setting change) uses the
+development split only; the test split is evaluated once with a frozen, committed configuration
+(<code>run_experiment.py</code> refuses a test evaluation without <code>--final</code>).</p>
+<h3>2.4 Relevance labels</h3>
+<p>Resume category labels are <i>not</i> used as relevance labels: they derive from job titles and would reward
+title matching. Instead, graded labels (0 not relevant, 1 partial, 2 strong match) are assigned under a fixed rubric
+(<code>data/labels/rubric_v1.md</code>) with written decision rules: equivalent skills count; keyword lists without
+supporting experience score at most 1; seniority mismatch caps the grade at 1. Because labeling every pair is
+infeasible, judgments are pooled: for each job description, the union of the top 5 of four systems plus 5 random
+resumes, shuffled and shown without system names, ranks or scores (414 pairs: 109 dev, 305 test). Annotator A1 (the
+author: MS in Computer Science, working data engineer with experience interviewing candidates) labels all pairs;
+annotator A2 (MS in Computer Science, working data engineer) independently labels a fixed 25% sample. Agreement
+(Cohen's kappa, unweighted and quadratic) is computed before any discussion and reported overall and separately
+for technical and non-technical job descriptions. Every disagreement is resolved in a logged adjudication step
+(gap of 1: discussion, ties go to the lower grade; gap of 2: always discussed); <code>src/agreement.py</code> refuses
+to produce the final labels while any disagreement lacks an adjudicated value.</p>
+
+<h2>3. Method and Connection to Course Content</h2>
+<h3>3.1 Text normalization and tokenization (Ch. 2)</h3>
+<p>Default word tokenizers split technical tokens into meaningless pieces ("c++" &rarr; "c"; "node.js" &rarr; "node",
+"js"). The lexical tokenizer (<code>src/preprocess.py</code>) keeps such tokens intact, lowercases and removes stop
+words. NFKC normalization folds visually identical Unicode variants into one vocabulary entry. Phone-number removal
+requires at least ten digits so that date ranges such as "2015 - 2019", which carry experience information, survive.
+The dense model does not use this tokenizer; it applies its own WordPiece tokenizer to the normalized text.</p>
+<h3>3.2 Lexical baselines: TF-IDF and BM25 (Ch. 5 and Ch. 11)</h3>
+<p>TF-IDF represents each resume as a sparse vector of unigram and bigram weights (sublinear term frequency, so ten
+mentions of "python" do not count as ten times the evidence; bigrams capture phrases like "machine learning"), and
+ranks by cosine similarity. BM25 (<code>src/lexical.py</code>, implemented directly) scores
+<i>&Sigma;<sub>t&isin;q</sub> idf(t)&middot;tf(t,d)(k<sub>1</sub>+1) / (tf(t,d)+k<sub>1</sub>(1&minus;b+b|d|/avgdl))</i> with
+k<sub>1</sub>=1.2, b=0.75: term frequency saturates, and length normalization stops long resumes from winning by
+volume. BM25 is the main baseline because it is the standard strong lexical retriever. Both give exactly zero
+credit for words a resume does not share with the job description, which is the weakness under test; a query with
+no in-vocabulary word returns all-zero scores rather than undefined cosines.</p>
+<h3>3.3 Dense retrieval with a bi-encoder (Ch. 11; transformer and contextual-embedding chapters)</h3>
+<p>The proposed system uses <code>sentence-transformers/all-MiniLM-L6-v2</code> (revision <code>1110a243</code>) unchanged:
+a six-layer transformer encoder whose contextual token vectors are mean-pooled into one 384-dimensional,
+L2-normalized embedding, so cosine similarity is a dot product. As a bi-encoder, resumes are embedded once offline
+and each query costs one encoding plus a matrix-vector product. The encoder reads at most 256 WordPiece tokens. In the
+<b>truncated</b> variant the resume is encoded as one input and anything beyond the limit is ignored. In the
+<b>chunked</b> variant the resume is split into 150-word windows with 30-word overlap (about 200 word pieces, under the
+limit), each window is embedded, and the resume's score is its maximum chunk similarity: one strongly matching
+section (e.g. a past role) is enough to surface the candidate. Job descriptions are chunked and averaged identically
+in both variants, so the ablation changes only resume coverage.</p>
+<h3>3.4 Hybrid</h3>
+<p>The hybrid scores <i>&alpha;&middot;dense + (1&minus;&alpha;)&middot;BM25</i> after per-query min-max normalization
+(BM25 is unbounded, cosine lies in [&minus;1, 1], so raw scores cannot be added). &alpha; is tuned on the development
+split only (<code>src/tune_hybrid.py</code>, grid 0 to 1 in steps of 0.1).</p>
+<h3>3.5 What was implemented, adapted or used unchanged</h3>
+<p>Implemented in the repository: ingestion and de-duplication, the tokenizer, BM25, chunking and chunk aggregation,
+fusion, pooling, the labeling tool, agreement and adjudication, all metrics, the bootstrap, both diagnostics and the
+inference command. Used unchanged: the pretrained MiniLM encoder and scikit-learn's TF-IDF vectorizer. No model is
+fine-tuned; the systems are built by fitting corpus statistics and building an embedding index.</p>
+
+<h2>4. Experimental Setup</h2>
+<p><b>Metrics.</b> The primary metric is nDCG@5 with gain 2<sup>g</sup>&minus;1 and discount 1/log<sub>2</sub>(rank+1);
+the ideal ranking uses all judged resumes for the query. P@3, P@5, R@3, R@5 and MRR use grade &ge; 1 as relevant.
+Unjudged resumes count as grade 0. The cutoff 5 equals the pool depth, so every resume a pooled system places in its
+top 5 is judged; deeper cutoffs would count unjudged resumes as irrelevant and were therefore not used.</p>
+<p><b>Uncertainty.</b> 95% bootstrap intervals with 10,000 resamples whose unit is the job description; system
+differences use a paired bootstrap on per-query differences, with win/tie/loss counts. This captures variation
+across job descriptions, not labeling noise (reported as kappa) or pool bias.</p>
+<p><b>Controlled comparisons.</b> (1) BM25 vs. chunked Sentence-BERT (main question). (2) Truncated vs. chunked
+Sentence-BERT (ablation isolating resume coverage). (3) TF-IDF vs. BM25 (lexical weighting). (4) BM25 vs. hybrid.</p>
+<p><b>Diagnostics.</b> (a) <i>Truncation</i>: WordPiece length of every resume vs. the 256 limit.
+(b) <i>Vocabulary substitution</i>: in strongly relevant resumes, skill terms are replaced by meaning-preserving
+paraphrases from a fixed list (<code>configs/synonyms.yaml</code>, e.g. "ETL" &rarr; "data extraction and loading
+workflows"), with index statistics held fixed, and each system's rank drop is measured. If dense retrieval truly
+handles vocabulary mismatch, its rank drop should be smaller than BM25's. This tests the project's core assumption
+directly and separates "the right resume was not retrieved" from "the right words were not present".</p>
+<p><b>Reproducibility.</b> All settings live in <code>configs/experiment.yaml</code> (seed 672). Every run writes
+rankings with job-description and resume IDs to <code>runs/</code> and a record of the configuration, corpus hash, model
+revision, package versions, git commit and timing to <code>results/run_info_*.json</code>. Package versions are pinned
+in <code>requirements-lock.txt</code>; 20 unit tests cover metrics, tokenization and boundary cases.</p>
+
+<h2>5. Results</h2>
+<p>The labeled evaluation (Section 4) runs after labeling and adjudication are complete. This section reports the
+measurements that do not require relevance labels; all are reproducible with <code>python -m src.diagnostic truncation</code>
+and <code>python -m src.preliminary</code>.</p>
+<h3>5.1 Most of each resume is invisible to a truncated encoder</h3>
+<table><tr><th>Statistic (2,473 resumes)</th><th>Value</th></tr>
+<tr><td>Median length (WordPiece tokens)</td><td>976 (interquartile range 831&ndash;1,217)</td></tr>
+<tr><td>Resumes longer than the 256-token limit</td><td>99.0%</td></tr>
+<tr><td>Mean share of a resume never seen when truncated</td><td>70.2%</td></tr></table>
+<div class="cap"><b>Table 1.</b> Resume length vs. the encoder's input limit (<code>results/preliminary_truncation_summary.json</code>).</div>
+<p>Table 1 shows that truncation is not an edge case: for almost every resume the truncated encoder sees only the
+header, summary and first role. This makes the truncation-vs-chunking ablation consequential rather than cosmetic.</p>
+<h3>5.2 Lexical and dense systems retrieve different resumes</h3>
+<table><tr><th>System pair</th><th>Mean top-5 Jaccard</th><th>System pair</th><th>Mean top-5 Jaccard</th></tr>
+<tr><td>BM25 vs. hybrid</td><td>0.607</td><td>BM25 vs. chunked SBERT</td><td>0.175</td></tr>
+<tr><td>TF-IDF vs. BM25</td><td>0.331</td><td>TF-IDF vs. truncated SBERT</td><td>0.107</td></tr>
+<tr><td>Truncated vs. chunked SBERT</td><td>0.252</td><td>BM25 vs. truncated SBERT</td><td>0.078</td></tr></table>
+<div class="cap"><b>Table 2.</b> Overlap of top-5 lists averaged over all 22 job descriptions (label-free; <code>results/preliminary_overlap_top5.csv</code>).</div>
+<p>Table 2 shows that the comparison is meaningful: lexical and dense systems agree on fewer than one resume in five
+in their top 5, so their labeled scores can differ substantially. Truncated and chunked Sentence-BERT share only a
+quarter of their top-5 resumes, so reading the rest of the resume changes the ranking a great deal, in line with
+Table 1. The hybrid with &alpha;=0.5 stays close to BM25.</p>
+<h3>5.3 A weak, development-only proxy</h3>
+<table><tr><th>System</th><th>TF-IDF</th><th>BM25</th><th>SBERT (trunc.)</th><th>SBERT (chunk)</th><th>Hybrid</th></tr>
+<tr><td>Category-proxy P@5 (dev, 6 JDs)</td><td>0.667</td><td>0.567</td><td>0.800</td><td>0.767</td><td>0.700</td></tr></table>
+<div class="cap"><b>Table 3.</b> Share of top-5 resumes whose Kaggle category matches the job description's target category,
+development split only (<code>results/preliminary_category_proxy_dev.csv</code>). A proxy, not relevance.</div>
+<p>Table 3 is reported only as a sanity check and is not evidence for the research question: a category match does not
+mean a resume meets the job's requirements, and only 6 job descriptions are involved. Its pattern is nevertheless
+informative about mechanism. The truncated encoder scores highest even though it sees the least text; because each
+resume begins with its job title and the category label was derived from that title, a system that sees mostly the
+header is rewarded by this proxy. This is a concrete reason why category labels cannot replace rubric-based
+judgments, and a hypothesis (truncation favors title matching over evidence of skills) that the labeled
+evaluation can test.</p>
+
+<h2>6. Failure Analysis and Limitations</h2>
+<h3>6.1 Observed failure patterns (development split, top 5)</h3>
+<ul>
+<li><b>BM25 drifts to the wrong occupation on shared generic vocabulary.</b> For the Network and Systems
+Administrator description, BM25's top 5 includes resumes from the Advocate and Consultant categories; for
+Registered Nurse it includes Aviation and Arts resumes; for Accountant it includes Aviation and Business-Development
+resumes. Task-oriented O*NET wording ("maintain records", "coordinate", "analyze") overlaps with many occupations,
+and BM25 cannot tell which shared words matter.</li>
+<li><b>Dense retrieval is not immune.</b> Chunked Sentence-BERT also places Sales, Agriculture and Arts resumes in the
+Registered Nurse top 5, and Advocate and Fitness resumes in the HR Specialist top 5. Max-over-chunks lets a single
+loosely related section (e.g. a care-giving or training paragraph) dominate the score.</li>
+<li><b>Header bias of the truncated encoder.</b> The truncated encoder ranks resumes whose title line matches the
+job highly, regardless of whether the later experience supports it (Section 5.3).</li>
+</ul>
+<p>Once labels exist, <code>src/inspect_examples.py</code> extracts the job descriptions with the largest wins and
+losses of the proposed system, and at least five examples spanning successes and failures will be grouped by
+mechanism (vocabulary mismatch, keyword stuffing, seniority, truncation, domain mismatch).</p>
+<h3>6.2 Limitations</h3>
+<ul>
+<li><b>Labels pending.</b> No claim about relative ranking quality is made until the labeled evaluation is run.</li>
+<li><b>Pool bias.</b> Pooling from these four systems at depth 5 can under-credit a system that retrieves relevant
+resumes outside the pool; five random resumes per query give an estimate of missed relevant ones.</li>
+<li><b>Annotators.</b> Both annotators have technical backgrounds; agreement is therefore reported separately for
+non-technical job descriptions.</li>
+<li><b>Synthetic queries.</b> O*NET-based descriptions are realistic in content but more generic in style than real
+postings; results apply to this query style.</li>
+<li><b>Corpus.</b> Example resumes from one website in one language; category imbalance (22 to 120 per category).</li>
+<li><b>Single model.</b> One small encoder, used without fine-tuning; conclusions do not extend to larger models.</li>
+</ul>
+
+<h2>7. Ethics and Responsible Use</h2>
+<p><b>Bias.</b> Rankings can reproduce bias present in resumes (e.g. gendered wording, prestige signals), in the
+pretrained model's training data, and in the annotators' judgments. A ranking system that favors particular
+phrasings or schools can systematically disadvantage groups of applicants. The rubric therefore grades evidence of
+skills and experience, never names, schools or personal attributes.</p>
+<p><b>Privacy and data rights.</b> Resumes are personal documents. The corpus consists of example resumes rather than
+real applications, the pipeline removes contact details, and raw text is not redistributed. Names cannot be removed
+reliably by rules, which is one reason the raw data stays out of the repository.</p>
+<p><b>Use boundaries.</b> The output is a screening aid. It must not be the sole basis for hiring decisions, should not
+be used to reject candidates automatically, and should be audited for disparate performance across job families
+before any use. The command-line tool prints this warning with every ranking.</p>
+<p><b>Compute.</b> The full pipeline runs on a laptop CPU (embedding the corpus once takes about 11 minutes), so
+reproducing the study has a small energy cost.</p>
+
+<h2>8. Conclusion</h2>
+<p>This project builds a controlled, reproducible comparison of lexical and dense retrieval for matching resumes to
+job descriptions: a frozen corpus, deterministic queries from O*NET, a split by job description, blind pooled
+labels under a fixed rubric with two annotators and logged adjudication, a pre-registered metric and success
+criterion, paired bootstrap uncertainty, an ablation isolating resume coverage, and a substitution diagnostic that
+tests the vocabulary-mismatch assumption directly. Measurements available before labeling already establish two
+facts: almost every resume exceeds the encoder's input limit, and lexical and dense systems surface largely
+different candidates. The labeled test evaluation will determine whether those differences translate into better
+rankings, and the success criterion fixed in advance will decide whether the answer is positive, negative or null.</p>
+
+<h2>Acknowledgments</h2>
+<p>Relevance labels for a 25% sample are provided by a second annotator (A2). Software: scikit-learn,
+sentence-transformers, PyTorch, pandas, NumPy, SciPy and matplotlib. A generative AI coding assistant (Claude,
+Anthropic) was used to help draft parts of the code and documentation.</p>
+
+<h2>References</h2>
+<div class="refs">
+<p>Bhawal, S. (2021). <i>Resume Dataset</i> [Data set]. Kaggle. https://www.kaggle.com/datasets/snehaanbhawal/resume-dataset</p>
+<p>Jurafsky, D., &amp; Martin, J. H. (2026). <i>Speech and Language Processing</i> (3rd ed. draft, August 2026). https://web.stanford.edu/~jurafsky/slp3/</p>
+<p>National Center for O*NET Development. (2026). <i>O*NET 31.0 Database</i>. U.S. Department of Labor, Employment and Training Administration. Used under CC BY 4.0. https://www.onetcenter.org/database.html</p>
+<p>Pedregosa, F., et al. (2011). Scikit-learn: Machine learning in Python. <i>Journal of Machine Learning Research, 12</i>, 2825&ndash;2830.</p>
+<p>Reimers, N., &amp; Gurevych, I. (2019). Sentence-BERT: Sentence embeddings using Siamese BERT-networks. In <i>Proceedings of EMNLP-IJCNLP 2019</i> (pp. 3982&ndash;3992).</p>
+<p>Robertson, S., &amp; Zaragoza, H. (2009). The probabilistic relevance framework: BM25 and beyond. <i>Foundations and Trends in Information Retrieval, 3</i>(4), 333&ndash;389.</p>
+<p>Wang, W., Wei, F., Dong, L., Bao, H., Yang, N., &amp; Zhou, M. (2020). MiniLM: Deep self-attention distillation for task-agnostic compression of pre-trained transformers. In <i>Advances in NeurIPS 33</i>.</p>
+<p>J&auml;rvelin, K., &amp; Kek&auml;l&auml;inen, J. (2002). Cumulated gain-based evaluation of IR techniques. <i>ACM Transactions on Information Systems, 20</i>(4), 422&ndash;446.</p>
+<p>Efron, B., &amp; Tibshirani, R. J. (1993). <i>An Introduction to the Bootstrap</i>. Chapman &amp; Hall.</p>
+<p>Cohen, J. (1960). A coefficient of agreement for nominal scales. <i>Educational and Psychological Measurement, 20</i>(1), 37&ndash;46.</p>
+</div>
+</body></html>
