@@ -126,6 +126,4 @@ aid only and must not be the sole basis for hiring decisions.
 - Libraries: scikit-learn, sentence-transformers, PyTorch, pandas, NumPy, SciPy, matplotlib.
 - Data: Kaggle *Resume Dataset* (S. Bhawal) and the O*NET 31.0 Database (USDOL/ETA, CC BY 4.0); see `data/README.md`.
 - Annotation: a second annotator (A2) provides relevance labels for a 25% sample (see `data/labels/rubric_v1.md`).
-- Tools: a generative AI coding assistant (Claude, Anthropic) was used to help draft parts of the code,
-  tests and documentation. The project, research question and evaluation design, the choice of data
-  and settings, review of the code and outputs, relevance labeling and analysis are the author's.
+- An AI assistant (Claude) was used for coding and documentation assistance.
