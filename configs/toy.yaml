@@ -1,0 +1,64 @@
+# SMOKE-TEST configuration on a tiny SYNTHETIC dataset (data/toy/).
+# Used only to check that the pipeline runs end to end. Results from this
+# config are NOT evidence about real resume matching.
+
+seed: 672
+
+paths:
+  resumes: data/toy/resumes.csv
+  jds: data/toy/job_descriptions.csv
+  splits: data/toy/splits.json
+  qrels: data/toy/qrels.csv
+  labels_dir: runs/toy/labels
+  runs_dir: runs/toy
+  results_dir: results/toy
+  cache_dir: cache/toy
+
+split:
+  dev_fraction: 0.5
+
+eval:
+  k_values: [3, 5]
+  primary_metric: ndcg@5
+  relevance_threshold: 1
+  run_depth: 12
+  bootstrap_samples: 2000
+  success_delta: 0.05
+
+comparisons:
+  - [bm25, sbert_chunk]
+  - [sbert_trunc, sbert_chunk]
+  - [tfidf, bm25]
+  - [bm25, hybrid]
+
+lexical:
+  tfidf:
+    sublinear_tf: true
+    min_df: 1
+    ngram_range: [1, 2]
+  bm25:
+    k1: 1.2
+    b: 0.75
+
+dense:
+  model_name: sentence-transformers/all-MiniLM-L6-v2
+  revision: main
+  batch_size: 32
+  max_seq_length: 256
+  chunk_words: 40
+  chunk_overlap: 10
+  aggregation: max
+
+hybrid:
+  alpha: 0.5
+
+systems: [tfidf, bm25, sbert_trunc, sbert_chunk, hybrid]
+
+pooling:
+  systems: [tfidf, bm25, sbert_trunc, sbert_chunk]
+  depth: 3
+  random_extra: 2
+
+diagnostic:
+  synonyms: configs/synonyms.yaml
+  min_grade: 2

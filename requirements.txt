@@ -1,0 +1,14 @@
+# Install CPU-only PyTorch first (no GPU needed):
+#   pip install torch --index-url https://download.pytorch.org/whl/cpu
+# then: pip install -r requirements.txt
+# After your environment works, regenerate exact pins with:
+#   pip freeze > requirements-lock.txt
+numpy>=1.26
+pandas>=2.1
+scipy>=1.11
+scikit-learn>=1.4
+sentence-transformers>=3.0
+pyyaml>=6.0
+matplotlib>=3.8
+pytest>=8.0
+tabulate>=0.9

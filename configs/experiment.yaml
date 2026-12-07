@@ -1,0 +1,67 @@
+# Main experiment configuration.
+# Everything that affects results lives here so runs are reproducible.
+# Tune ONLY on the dev split. Freeze this file (commit it) before running --split test --final.
+
+seed: 672
+
+paths:
+  resumes: data/processed/resumes.csv          # output of src.ingest
+  jds: data/processed/job_descriptions.csv     # output of src.ingest
+  splits: data/splits.json                     # output of src.splits (dev/test by jd_id)
+  qrels: data/labels/qrels.csv                 # output of src.agreement (final adjudicated labels)
+  labels_dir: data/labels                      # pools, labeling sheets, judgments, adjudication
+  runs_dir: runs
+  results_dir: results
+  cache_dir: cache                             # embedding cache (gitignored)
+
+split:
+  dev_fraction: 0.25        # share of job descriptions used for development/tuning
+
+eval:
+  k_values: [5, 10, 20]
+  primary_metric: ndcg@10   # decided before looking at test results
+  relevance_threshold: 1    # grade >= this counts as "relevant" for P@k, R@k, MRR
+  run_depth: 100            # how many ranked resumes to save per query
+  bootstrap_samples: 10000  # paired bootstrap, resampling unit = job description
+  success_delta: 0.05       # pre-registered: proposed - baseline nDCG@10 >= 0.05 AND 95% CI excludes 0
+
+# Pairs compared with the paired bootstrap: [baseline, proposed]
+comparisons:
+  - [bm25, sbert_chunk]        # main question: lexical baseline vs. dense retrieval
+  - [sbert_trunc, sbert_chunk] # ablation: only resume coverage (truncate vs. chunk) changes
+  - [tfidf, bm25]              # lexical weighting choice
+  - [bm25, hybrid]             # does fusing lexical + dense help?
+
+lexical:
+  tfidf:
+    sublinear_tf: true
+    min_df: 1
+    ngram_range: [1, 2]
+  bm25:
+    k1: 1.2
+    b: 0.75
+
+dense:
+  model_name: sentence-transformers/all-MiniLM-L6-v2
+  revision: 1110a243fdf4706b3f48f1d95db1a4f5529b4d41   # pinned Hugging Face commit
+  batch_size: 32
+  max_seq_length: 256       # model's word-piece limit; text beyond this is silently cut off
+  chunk_words: 150          # ~200 word pieces, stays under the 256 limit
+  chunk_overlap: 30
+  aggregation: max          # how chunk scores become one resume score: max | mean
+  # Job descriptions are always chunked and their chunk embeddings averaged, for BOTH
+  # sbert_trunc and sbert_chunk, so the ablation changes only how resumes are encoded.
+
+hybrid:
+  alpha: 0.5                # weight on dense score; tune with src.tune_hybrid on dev only
+
+systems: [tfidf, bm25, sbert_trunc, sbert_chunk, hybrid]
+
+pooling:
+  systems: [tfidf, bm25, sbert_trunc, sbert_chunk]
+  depth: 20                 # top-k from each system enters the labeling pool
+  random_extra: 10          # plus random unpooled resumes per JD (estimates missed relevant ones)
+
+diagnostic:
+  synonyms: configs/synonyms.yaml
+  min_grade: 2              # perturb only resumes judged strongly relevant

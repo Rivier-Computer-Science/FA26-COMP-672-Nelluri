@@ -1,0 +1,28 @@
+# Controlled diagnostic: vocabulary-mismatch perturbation.
+# In strongly relevant resumes, each term on the left is replaced by the paraphrase on the right.
+# Meaning is (approximately) preserved, but surface words change. If dense retrieval truly handles
+# vocabulary mismatch, its rank for these resumes should drop less than lexical retrieval's.
+#
+# Rules for this list (document any change in the report):
+#   - paraphrases must describe the same skill to a hiring manager
+#   - paraphrases must not reuse the original term's words
+#   - matching is case-insensitive on whole words
+substitutions:
+  ETL: data extraction and loading workflows
+  SQL: relational database querying
+  Python: a general-purpose scripting language
+  machine learning: statistical predictive modeling
+  Airflow: workflow orchestration tooling
+  AWS: a public cloud platform
+  JavaScript: browser scripting
+  React: a component-based front-end library
+  Kubernetes: container orchestration
+  Docker: containerization
+  Excel: spreadsheet software
+  Tableau: business dashboard software
+  customer service: client support
+  project management: coordinating delivery schedules and budgets
+  accounts payable: vendor invoice processing
+  recruiting: talent acquisition
+  payroll: employee compensation processing
+  CAD: computer-aided drafting

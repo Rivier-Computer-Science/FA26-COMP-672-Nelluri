@@ -221,3 +221,11 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# ---- project-specific ----
+data/raw/
+data/processed/*.csv
+cache/
+runs/toy/
+results/toy/
+data/toy/splits.json
